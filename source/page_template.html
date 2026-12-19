@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中国历代卜人传 · 开源人物与古籍引用数据库</title>
-<meta name="description" content="《中国历代卜人传》（术数西川斋校对本）开源人物、地域与古籍引用数据库，支持繁简体检索与整理本 PDF 页码跳转。">
+<meta name="description" content="《中国历代卜人传》（术数西川斋校对本）开源人物、地域与古籍引用数据库，支持繁简体检索、省县筛选，并附身份分类与术数标签派生统计。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;600;700&amp;display=swap">
 <style>
@@ -51,24 +51,24 @@ mark{background:rgba(196,68,44,.16);color:var(--ink);padding:0 2px;border-radius
 }
 .brand-text{display:block}
 .brand-title{display:block;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.09em;line-height:1.3}
-.brand-sub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--rail-muted);margin-top:5px;text-transform:uppercase}
+.brand-sub{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#ABA496;margin-top:5px}
 .nav{display:flex;flex-direction:column;gap:0;margin-top:20px}
 .nav-btn{
   display:grid;grid-template-columns:25px 1fr;grid-template-areas:"no label" "no en";
   column-gap:10px;align-items:start;text-align:left;background:transparent;border:0;border-left:2px solid transparent;
   color:#C8C2B5;padding:11px 0 10px 10px;margin-left:-10px;transition:color .18s,border-color .18s,padding-left .18s,background .18s;
 }
-.nav-btn .nav-no{grid-area:no;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:#777267;padding-top:4px}
-.nav-btn .nav-label{grid-area:label;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.09em;line-height:1.45}
-.nav-btn .nav-en{grid-area:en;font-family:var(--mono);font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:#777267;margin-top:2px}
+.nav-btn .nav-no{grid-area:no;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:#8F897C;padding-top:3px}
+.nav-btn .nav-label{grid-area:label;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.08em;line-height:1.45}
+.nav-btn .nav-en{grid-area:en;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#8F897C;margin-top:2px}
 .nav-btn:hover{color:#fff;border-left-color:#6E685C;padding-left:14px}
 .nav-btn.active{color:#fff;border-left-color:var(--accent);padding-left:14px}
 .nav-btn.active .nav-no,.nav-btn.active .nav-en{color:#E7A08F}
 .rail-foot{
   margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);
-  font-family:var(--mono);font-size:9px;line-height:1.95;letter-spacing:.06em;color:var(--rail-muted);
+  font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.03em;color:#ABA496;
 }
-.rail-foot strong{display:block;font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.12em;color:#EFEADF;margin-bottom:5px}
+.rail-foot strong{display:block;font-family:var(--serif);font-weight:600;font-size:13.5px;letter-spacing:.12em;color:#EFEADF;margin-bottom:5px}
 
 .page{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
@@ -95,26 +95,26 @@ mark{background:rgba(196,68,44,.16);color:var(--ink);padding:0 2px;border-radius
 .search-clear.show{display:grid}
 .search-clear:hover{background:var(--accent)}
 .search-kbd{
-  font-family:var(--mono);font-size:9.5px;color:var(--muted);border:1px solid var(--line-strong);
-  padding:1px 6px;line-height:1.6;flex:0 0 auto;background:var(--paper);
+  font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line-strong);
+  padding:1px 7px;line-height:1.6;flex:0 0 auto;background:var(--paper);
 }
-.search-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;font-size:11px;color:var(--muted)}
-.search-suggest .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);margin-right:2px}
+.search-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:9px;font-size:12px;color:var(--muted)}
+.search-suggest .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-right:2px}
 .chip{
   border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:1px;
-  padding:3px 9px;font-size:11px;line-height:1.5;letter-spacing:.02em;transition:background .15s,color .15s,border-color .15s;
+  padding:4px 10px;font-size:12px;line-height:1.5;letter-spacing:.02em;transition:background .15s,color .15s,border-color .15s;
 }
 .chip:hover{border-color:var(--ink);color:var(--ink);background:var(--paper)}
 .chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .x{color:var(--accent);font-family:var(--serif);margin-right:3px}
-.search-hint{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.08em}
+.search-hint{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
 
 /* ===== Main & typography ===== */
 main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .tab-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tab-title{font-family:var(--serif);font-size:clamp(28px,3.1vw,38px);font-weight:900;letter-spacing:.04em;margin:0;line-height:1.22}
-.tab-sub{color:var(--muted);font-size:12.5px;line-height:1.85;margin-top:8px;max-width:800px}
-.tab-kicker{font-family:var(--mono);font-size:9.5px;color:var(--accent);letter-spacing:.15em;font-weight:500;margin-bottom:8px;text-transform:uppercase}
+.tab-sub{color:var(--muted);font-size:13.5px;line-height:1.85;margin-top:8px;max-width:800px}
+.tab-kicker{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em;font-weight:500;margin-bottom:8px;text-transform:uppercase}
 
 /* ===== Overview / hero ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:48px;align-items:stretch;background:transparent;border:0;border-radius:0;padding:14px 0 40px;box-shadow:none;position:relative;overflow:visible}
@@ -123,37 +123,37 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .hero .tab-kicker:before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block}
 .hero h1{font-family:var(--serif);font-size:clamp(44px,5vw,68px);line-height:1.1;font-weight:900;letter-spacing:.02em;margin:0 0 20px;color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{margin:0 0 9px;color:var(--ink-2);font-size:13px;line-height:1.9;max-width:560px}
+.hero p{margin:0 0 9px;color:var(--ink-2);font-size:14px;line-height:1.9;max-width:560px}
 .hero .hero-lead{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:.05em;color:var(--ink);margin-bottom:12px;max-width:560px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--ink);
-  background:transparent;color:var(--ink);padding:8px 16px;border-radius:0;font-size:12px;font-weight:500;
-  letter-spacing:.06em;line-height:1.5;text-decoration:none;transition:background .16s,color .16s,border-color .16s;
+  background:transparent;color:var(--ink);padding:9px 17px;border-radius:0;font-size:13px;font-weight:500;
+  letter-spacing:.05em;line-height:1.5;text-decoration:none;transition:background .16s,color .16s,border-color .16s;
 }
 .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--accent);padding-left:0;padding-right:0}
 .btn.ghost:hover{background:transparent;color:var(--accent-deep)}
-.btn.sm{padding:4px 10px;font-size:10.5px;letter-spacing:.04em}
+.btn.sm{padding:5px 11px;font-size:12px;letter-spacing:.03em}
 
 .hero-ledger{background:var(--ink);color:var(--bg);padding:24px 26px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;min-height:330px;overflow:hidden}
 .hero-ledger:after{content:"卜";position:absolute;right:12px;top:16px;font-family:var(--serif);font-size:96px;line-height:1;color:rgba(243,240,232,.055);pointer-events:none}
 .ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:11px;position:relative;z-index:1}
-.ledger-title{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#B7B0A2;text-transform:uppercase}
-.ledger-edition{font-family:var(--serif);font-size:11.5px;color:#E7E1D5;letter-spacing:.04em}
+.ledger-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#B7B0A2;text-transform:uppercase}
+.ledger-edition{font-family:var(--serif);font-size:12.5px;color:#E7E1D5;letter-spacing:.04em}
 .hero .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;position:relative;z-index:1}
 .hero .stat-card{border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;background:transparent;padding:15px 0 13px}
 .hero .stat-card:nth-child(odd){border-right:1px solid rgba(255,255,255,.16);padding-right:14px}
 .hero .stat-card:nth-child(even){padding-left:18px}
 .hero .stat-card:nth-last-child(-n+2){border-bottom:0}
 .stat-num{font-family:var(--serif);font-size:32px;font-weight:700;line-height:1.1;color:#FAF7EE;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.stat-label{font-size:11.5px;color:#EFE9DD;margin-top:5px;letter-spacing:.05em}
-.stat-desc{font-size:9.5px;color:#9D9688;margin-top:3px;line-height:1.55;letter-spacing:.01em}
-.hero-ledger-foot{border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-top:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#9D9688;display:flex;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.stat-label{font-size:12.5px;color:#EFE9DD;margin-top:5px;letter-spacing:.04em}
+.stat-desc{font-size:11px;color:#ACA596;margin-top:3px;line-height:1.55;letter-spacing:.01em}
+.hero-ledger-foot{border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:#ACA596;display:flex;justify-content:space-between;gap:10px;position:relative;z-index:1}
 .hero-strip{display:flex;flex-wrap:wrap;gap:6px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin:0 0 4px}
-.hero-strip span{font-family:var(--mono);font-size:9px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+.hero-strip span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
 .hero-strip span+span:before{content:"";width:3px;height:3px;background:var(--accent);display:inline-block}
 
 /* ===== Blocks & specialty ===== */
@@ -161,8 +161,8 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .section-block.block{margin-top:34px}
 .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .block-title{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.06em;margin:0}
-.block-note{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--faint)}
-.section-hint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.8}
+.block-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+.section-hint{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.8}
 .spec-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .spec-card{
   border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;
@@ -172,32 +172,32 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .spec-card:hover{background:var(--paper)}
 .spec-card.active{background:var(--ink);color:var(--bg)}
 .spec-name{font-family:var(--serif);font-weight:600;font-size:14.5px;letter-spacing:.06em;line-height:1.4}
-.spec-count{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.03em}
+.spec-count{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 .spec-card:hover .spec-count{color:var(--accent)}
 .spec-card.active .spec-count{color:#D6D0C3}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-bottom:10px}
 .two-col .block{margin:0}
 .prov-bars{display:flex;flex-direction:column;gap:0}
-.prov-bar{display:grid;grid-template-columns:64px 1fr 54px;gap:12px;align-items:center;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line-2)}
+.prov-bar{display:grid;grid-template-columns:64px 1fr 62px;gap:12px;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line-2)}
 .prov-bar:last-child{border-bottom:0}
-.prov-bar .nm{font-family:var(--serif);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.prov-bar .nm{font-family:var(--serif);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .prov-bar .nm:hover{color:var(--accent)}
-.prov-bar .track{height:2px;background:var(--line);border-radius:0;overflow:hidden}
+.prov-bar .track{height:3px;background:var(--line);border-radius:0;overflow:hidden}
 .prov-bar .fill{height:100%;background:var(--accent);border-radius:0;display:block}
-.prov-bar .num{text-align:right;color:var(--muted);font-family:var(--mono);font-size:9.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prov-bar .num{text-align:right;color:var(--muted);font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .info-list{margin:0;padding:0;list-style:none;counter-reset:inf}
-.info-list li{counter-increment:inf;position:relative;padding:8px 0 8px 28px;border-bottom:1px solid var(--line-2);color:var(--ink-2);font-size:12px;line-height:1.85}
+.info-list li{counter-increment:inf;position:relative;padding:8px 0 8px 28px;border-bottom:1px solid var(--line-2);color:var(--ink-2);font-size:13px;line-height:1.85}
 .info-list li:last-child{border-bottom:0}
-.info-list li:before{content:counter(inf,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:.04em}
+.info-list li:before{content:counter(inf,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.04em}
 .info-list b{color:var(--ink);font-weight:600}
 
 /* ===== Result rows ===== */
-.result-summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 4px;color:var(--muted);font-size:11.5px;padding:11px 0;border-bottom:1px solid var(--line)}
+.result-summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 4px;color:var(--muted);font-size:12.5px;padding:11px 0;border-bottom:1px solid var(--line)}
 .result-summary b{color:var(--ink);font-family:var(--serif);font-size:14.5px;font-weight:700}
 .section-title{display:flex;align-items:baseline;gap:8px;margin:26px 0 8px}
 .section-title .bar{width:5px;height:5px;background:var(--accent);border-radius:0;display:inline-block;flex:0 0 auto}
 .section-title h2{font-family:var(--serif);font-size:19px;font-weight:700;margin:0;letter-spacing:.06em}
-.section-title .cnt{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-left:2px}
+.section-title .cnt{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:2px}
 .card-list{display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .p-row{
   background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 4px 15px 0;
@@ -205,32 +205,29 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 }
 .card-list .p-row:first-child{border-top:0}
 .p-row:hover{background:var(--paper)}
-.p-uid{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.02em;padding-top:5px;white-space:nowrap}
+.p-uid{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.01em;padding-top:5px;white-space:nowrap}
 .p-main{min-width:0}
-.p-line1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p-line1{display:flex;align-items:baseline;gap:7px 8px;flex-wrap:wrap}
 .p-name{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.35}
-.p-meta{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
-.p-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.p-meta{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.p-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .tag{
-  display:inline-block;font-size:9.5px;line-height:1.5;padding:1px 6px;border-radius:1px;
-  border:1px solid var(--line);background:transparent;color:var(--muted);white-space:nowrap;letter-spacing:.03em;
+  display:inline-flex;align-items:baseline;gap:4px;font-size:11.5px;line-height:1.55;padding:2px 7px;border-radius:1px;
+  border:1px solid var(--line);background:transparent;color:var(--ink-2);white-space:nowrap;letter-spacing:.02em;
 }
+.tag-k{font-family:var(--sans);font-size:10px;color:var(--muted);letter-spacing:.03em}
 .tag.red{color:var(--accent);border-color:rgba(196,68,44,.42);background:var(--accent-soft)}
+.tag.red .tag-k{color:var(--accent)}
 .tag.green{color:var(--teal);border-color:rgba(47,93,80,.38);background:var(--teal-soft)}
+.tag.green .tag-k{color:var(--teal)}
 .tag.gold{color:var(--ochre);border-color:rgba(150,103,43,.38);background:var(--ochre-soft)}
-.p-snip{font-family:var(--serif);font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag.gold .tag-k{color:var(--ochre)}
+.p-snip{font-family:var(--serif);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .p-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-top:2px}
-.page-chip{font-family:var(--mono);font-size:9px;color:var(--faint);white-space:nowrap;letter-spacing:.02em}
-.btn-pdf{
-  display:inline-flex;align-items:center;gap:5px;text-decoration:none;border:1px solid var(--ink);
-  background:transparent;color:var(--ink);border-radius:0;padding:4px 9px;font-family:var(--mono);
-  font-size:9.5px;white-space:nowrap;transition:background .15s,color .15s;letter-spacing:.02em;
-}
-.btn-pdf:hover{background:var(--ink);color:var(--bg)}
-.btn-pdf:before{content:"↗";font-size:9.5px}
+.page-chip{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:.01em}
 .load-more{display:flex;justify-content:center;margin:18px 0 4px}
 .see-all{display:flex;justify-content:center;margin-top:12px}
-.empty{border:1px solid var(--line);border-radius:0;background:transparent;padding:38px 20px;text-align:center;color:var(--muted);font-size:12px}
+.empty{border:1px solid var(--line);border-radius:0;background:transparent;padding:38px 20px;text-align:center;color:var(--muted);font-size:13px}
 .empty .big{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:7px;font-weight:700;letter-spacing:.03em}
 
 /* ===== Region ===== */
@@ -246,7 +243,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 }
 .prov-item:hover{background:var(--paper);color:var(--ink)}
 .prov-item.active{background:var(--ink);color:var(--bg);border-left-color:var(--accent)}
-.prov-item .pc{font-family:var(--mono);font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prov-item .pc{font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .prov-item.active .pc{color:#CFC8BA}
 .region-main{min-width:0}
 .prov-head{
@@ -254,7 +251,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
   padding:0 0 13px;margin-bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .prov-head h2{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.05em;line-height:1.3}
-.prov-head .small{font-family:var(--mono);font-size:9.5px;letter-spacing:.02em}
+.prov-head .small{font-family:var(--mono);font-size:11.5px;letter-spacing:.01em}
 .county-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .county-card{
   background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -264,34 +261,34 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .county-card.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .county-card.active .county-alias,.county-card.active .county-count,.county-card.active .county-count b,.county-card.active .trad{color:#CFC8BA}
 .county-name{font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:.04em;line-height:1.4}
-.county-alias{font-size:10px;color:var(--muted);margin-top:3px;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.county-count{margin-top:7px;font-family:var(--mono);font-size:9px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
-.county-count b{font-family:var(--serif);font-size:12px;color:var(--ink);font-weight:700}
+.county-alias{font-size:11.5px;color:var(--muted);margin-top:3px;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.county-count{margin-top:7px;font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.county-count b{font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
 .county-detail{background:var(--paper);border:0;border-top:2px solid var(--ink);border-radius:0;padding:22px 24px;margin-top:18px}
 .county-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
 .county-detail h3{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.05em}
-.county-intro{font-family:var(--serif);font-size:13px;line-height:2;color:var(--ink-2);white-space:pre-wrap;background:transparent;border-left:2px solid var(--accent);padding:2px 0 2px 15px;border-radius:0;margin:12px 0 17px}
-.county-empty-intro{font-size:11px;color:var(--muted);background:transparent;border-left:2px solid var(--line-strong);border-radius:0;padding:4px 0 4px 13px;margin:12px 0 15px;line-height:1.8}
+.county-intro{font-family:var(--serif);font-size:14px;line-height:2;color:var(--ink-2);white-space:pre-wrap;background:transparent;border-left:2px solid var(--accent);padding:2px 0 2px 15px;border-radius:0;margin:12px 0 17px}
+.county-empty-intro{font-size:12.5px;color:var(--muted);background:transparent;border-left:2px solid var(--line-strong);border-radius:0;padding:4px 0 4px 13px;margin:12px 0 15px;line-height:1.8}
 .mini-head{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:700;font-size:15.5px;margin:17px 0 7px;letter-spacing:.05em}
 .county-detail .card-list .p-row:first-child{border-top:1px solid var(--line)}
 
 /* ===== Works ===== */
 .toolbar{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chip-row .lbl{font-family:var(--mono);font-size:9px;color:var(--faint);margin-right:3px;letter-spacing:.1em;text-transform:uppercase}
+.chip-row .lbl{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-right:3px;letter-spacing:.08em;text-transform:uppercase}
 .work-row{
   background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 4px 13px 0;
   display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;transition:background .15s;
 }
 .card-list .work-row:first-child{border-top:0}
 .work-row:hover{background:var(--paper)}
-.work-id{font-family:var(--mono);font-size:9.5px;color:var(--faint);padding-top:2px}
+.work-id{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
 .work-title{font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.04em;line-height:1.4}
-.work-sub{font-size:10.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:620px}
-.work-stats{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:9px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
+.work-sub{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:620px}
+.work-stats{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
 .work-stats b{font-family:var(--serif);font-size:14px;color:var(--ink);margin:0 1px;font-weight:700}
-.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0 0;font-family:var(--mono);font-size:10px;color:var(--muted)}
-.pager button{border:1px solid var(--ink);background:transparent;border-radius:0;padding:5px 12px;font-size:10.5px;color:var(--ink)}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pager button{border:1px solid var(--ink);background:transparent;border-radius:0;padding:5px 12px;font-size:12px;color:var(--ink)}
 .pager button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
 .pager button:disabled{opacity:.35;cursor:default}
 
@@ -301,28 +298,28 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:34px 38px 84px}
 .about-card.full{grid-column:1/-1}
 .about-card h2{font-family:var(--serif);font-size:19px;margin:0 0 12px;letter-spacing:.05em;font-weight:700}
 .about-card h3{font-family:var(--serif);font-size:15px;margin:17px 0 6px;letter-spacing:.04em}
-.about-card p{margin:0 0 9px;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
-.about-card ul{margin:0 0 8px;padding-left:17px;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.about-card p{margin:0 0 9px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.about-card ul{margin:0 0 8px;padding-left:17px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
 .about-card li{margin-bottom:4px}
 .about-card li::marker{color:var(--accent)}
-.about-card code{font-family:var(--mono);font-size:11px;background:var(--paper);border:1px solid var(--line);padding:1px 4px}
-.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:12px;margin-top:9px}
+.about-card code{font-family:var(--mono);font-size:12px;background:var(--paper);border:1px solid var(--line);padding:1px 4px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:13px;margin-top:9px}
 .kv dt{color:var(--muted);font-family:var(--serif);letter-spacing:.03em}
 .kv dd{margin:0;color:var(--ink-2)}
-.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:10px}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:10px}
 .dl{
   display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;
-  border:1px solid var(--line);background:transparent;border-radius:0;padding:7px 10px;font-size:11.5px;color:var(--ink-2);transition:background .15s,border-color .15s;
+  border:1px solid var(--line);background:transparent;border-radius:0;padding:8px 10px;font-size:12.5px;color:var(--ink-2);transition:background .15s,border-color .15s;
 }
 .dl:hover{border-color:var(--ink);background:var(--paper);color:var(--ink)}
-.dl span.ext{font-family:var(--mono);font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
-details.orphans{margin-top:10px;font-size:11.5px;color:var(--ink-2)}
+.dl span.ext{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+details.orphans{margin-top:10px;font-size:12.5px;color:var(--ink-2)}
 details.orphans summary{cursor:pointer;color:var(--accent);font-weight:500;font-family:var(--serif)}
 details.orphans ol{margin:8px 0 0;padding-left:20px;line-height:1.85}
-.field-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
-.field-table th,.field-table td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;line-height:1.65}
+.field-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.field-table th,.field-table td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.65}
 .field-table th{background:var(--paper);font-weight:600;white-space:nowrap;font-family:var(--serif)}
-.field-table td:first-child{font-family:var(--mono);font-size:9.5px;color:var(--accent-deep);white-space:nowrap}
+.field-table td:first-child{font-family:var(--mono);font-size:11px;color:var(--accent-deep);white-space:nowrap}
 
 /* ===== Centered flat modal ===== */
 .modal-mask{
@@ -340,57 +337,98 @@ details.orphans ol{margin:8px 0 0;padding-left:20px;line-height:1.85}
   background:var(--bg);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;z-index:3;
 }
 .modal-close:hover{background:var(--ink);color:var(--bg)}
-.modal-kicker{font-family:var(--mono);font-size:9.5px;color:var(--accent);letter-spacing:.14em;font-weight:500;margin-bottom:7px;text-transform:uppercase}
+.modal-kicker{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;font-weight:500;margin-bottom:7px;text-transform:uppercase}
 .modal-title{font-family:var(--serif);font-size:31px;font-weight:900;letter-spacing:.04em;margin:0 0 8px;line-height:1.3}
-.modal-sub{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.modal-badges{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
-.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;background:transparent;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;margin:14px 0 20px;font-size:12px}
-.meta-item{display:flex;gap:8px;min-width:0}
-.meta-item .k{color:var(--muted);flex:0 0 58px;font-family:var(--serif);letter-spacing:.03em}
-.meta-item .v{color:var(--ink-2);min-width:0;word-break:break-word}
+.modal-sub{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.modal-badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;background:transparent;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:13px 0;margin:14px 0 20px;font-size:13.5px}
+.meta-item{display:flex;gap:8px;min-width:0;line-height:1.7}
+.meta-item .k{color:var(--muted);flex:0 0 64px;font-family:var(--serif);letter-spacing:.03em;font-weight:600}
+.meta-item .v{color:var(--ink);min-width:0;word-break:break-word}
 .modal-section{margin-top:22px}
 .modal-section h4{font-family:var(--serif);font-size:15.5px;letter-spacing:.05em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .modal-section h4:before{content:"";width:5px;height:5px;background:var(--accent);display:inline-block;flex:0 0 auto}
-.bio-text{font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.bio-text{font-family:var(--serif);font-size:15px;line-height:2.05;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .cite-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
-.cite-list li{font-size:12px;color:var(--ink-2);background:transparent;border:0;border-left:2px solid var(--line-strong);border-radius:0;padding:3px 0 3px 12px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
-.note-box{font-size:11px;color:var(--muted);background:var(--paper);border-left:2px solid var(--line-strong);border-radius:0;padding:8px 11px;margin-top:8px;line-height:1.8}
-.wiki-alias{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.cite-list li{font-size:13.5px;color:var(--ink-2);background:transparent;border:0;border-left:2px solid var(--line-strong);border-radius:0;padding:3px 0 3px 12px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.note-box{font-size:12.5px;color:var(--muted);background:var(--paper);border-left:2px solid var(--line-strong);border-radius:0;padding:8px 11px;margin-top:8px;line-height:1.8}
+.wiki-alias{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center}
 .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px;padding-top:17px;border-top:1px solid var(--line)}
-.modal-actions .btn-pdf{padding:7px 13px;font-size:11px}
 .list-scroll{max-height:360px;overflow:auto;padding-right:5px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
 .person-mini{
   display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line-2);
-  background:transparent;border-radius:0;padding:9px 2px;cursor:pointer;font-size:12px;
+  background:transparent;border-radius:0;padding:10px 2px;cursor:pointer;font-size:13px;text-align:left;
 }
 .person-mini:hover{background:var(--paper)}
-.person-mini .nm{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.03em}
-.person-mini .ms{font-family:var(--mono);font-size:9px;color:var(--muted);white-space:nowrap}
-.modal-back{border:0;background:transparent;color:var(--accent);font-size:11px;padding:0;margin-bottom:8px;display:inline-block;font-family:var(--mono);letter-spacing:.05em}
+.person-mini .nm{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.03em}
+.person-mini .ms{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.modal-back{border:0;background:transparent;color:var(--accent);font-size:12.5px;padding:0;margin-bottom:8px;display:inline-block;font-family:var(--mono);letter-spacing:.04em}
 
 /* ===== Feedback ===== */
 .foot-feedback{border:0;background:transparent;padding:0;color:var(--muted);font:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .foot-feedback:hover{color:var(--accent)}
-.fb-target{border:1px solid var(--line);border-top:2px solid var(--ink);background:var(--paper);padding:10px 12px;margin:12px 0 12px;font-size:12px;line-height:1.75}
-.fb-target .fb-t{font-family:var(--serif);font-size:15.5px;font-weight:700;margin-bottom:3px;letter-spacing:.03em}
-.fb-target .fb-m{color:var(--muted);font-size:11px;line-height:1.8;word-break:break-word}
-.fb-row{margin-top:12px}
-.fb-label{display:block;font-family:var(--serif);font-size:13px;font-weight:600;margin-bottom:7px;letter-spacing:.03em}
+.fb-target{border:1px solid var(--line);border-top:2px solid var(--ink);background:var(--paper);padding:11px 13px;margin:12px 0 12px;font-size:13px;line-height:1.75}
+.fb-target .fb-t{font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:3px;letter-spacing:.03em}
+.fb-target .fb-m{color:var(--muted);font-size:12px;line-height:1.8;word-break:break-word}
+.fb-row{margin-top:13px}
+.fb-label{display:block;font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:7px;letter-spacing:.03em}
 .fb-chips{display:flex;flex-wrap:wrap;gap:6px}
-.fb-chip{border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:0;padding:4px 10px;font-size:11px;line-height:1.6}
+.fb-chip{border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:0;padding:4px 11px;font-size:12.5px;line-height:1.6}
 .fb-chip:hover{border-color:var(--ink)}
 .fb-chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.fb-input,.fb-textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);padding:8px 10px;font-size:12.5px;line-height:1.75;outline:none}
-.fb-textarea{min-height:64px;resize:vertical;font-family:var(--sans)}
+.fb-input,.fb-textarea{width:100%;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);padding:9px 11px;font-size:13.5px;line-height:1.75;outline:none}
+.fb-textarea{min-height:70px;resize:vertical;font-family:var(--sans)}
 .fb-input:focus,.fb-textarea:focus{border-color:var(--ink)}
-.fb-preview{margin:8px 0 0;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--paper);padding:9px 11px;font-family:var(--mono);font-size:10.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--ink-2);max-height:120px;overflow:auto}
+.fb-preview{margin:8px 0 0;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--paper);padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:var(--ink-2);max-height:160px;overflow:auto}
 .fb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.fb-hint{font-size:10.5px;color:var(--muted);margin-top:9px;line-height:1.8}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);z-index:120;background:var(--ink);color:var(--bg);border:1px solid var(--bg);padding:8px 16px;font-size:12px;letter-spacing:.03em;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px)}
+.fb-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);z-index:120;background:var(--ink);color:var(--bg);border:1px solid var(--bg);padding:9px 17px;font-size:13px;letter-spacing:.02em;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ===== Derived stats ===== */
+.stats-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:40px;align-items:start}
+.stat-panel{border-top:1px solid var(--line);padding-top:18px}
+.stat-panel:first-child{border-top:1.5px solid var(--ink)}
+.stat-panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.stat-panel-title h2{font-family:var(--serif);font-size:22px;margin:0;letter-spacing:.05em}
+.stat-panel-title .stat-sum{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.stat-big{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px}
+.stat-big b{font-family:var(--serif);font-size:42px;line-height:1;letter-spacing:.01em}
+.stat-big span{font-size:13px;color:var(--muted)}
+.stat-caption{font-size:12.5px;color:var(--muted);line-height:1.8}
+.hbar-list{margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.hbar-row{display:flex;flex-direction:column;gap:6px}
+.hbar-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hbar-name{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.03em}
+.hbar-val{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.hbar-val em{font-style:normal;color:var(--muted)}
+.hbar-track{height:11px;background:var(--line-2);overflow:hidden}
+.hbar-fill{display:block;height:100%;background:var(--accent)}
+.hbar-fill.teal{background:var(--teal)}
+.hbar-fill.stone{background:#8B8477}
+.stat-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:16px}
+.stat-mini{padding:10px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat-mini b{display:block;font-family:var(--serif);font-size:22px;line-height:1.25}
+.stat-mini span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.tag-stat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:14px}
+.tag-stat{display:grid;grid-template-columns:70px minmax(0,1fr) 56px;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+.tag-stat .ts-name{font-family:var(--serif);font-weight:600;white-space:nowrap}
+.tag-stat .ts-track{height:4px;background:var(--line-2);overflow:hidden}
+.tag-stat .ts-fill{display:block;height:100%;background:var(--ink);opacity:.7}
+.tag-stat.top .ts-fill{background:var(--accent);opacity:1}
+.tag-stat .ts-count{text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stat-method{margin-top:16px;border-left:2px solid var(--line-strong);padding:2px 0 2px 14px;font-size:12.5px;line-height:1.85;color:var(--muted)}
+.stat-method p{margin:0 0 6px}
+.stat-method p:last-child{margin-bottom:0}
+.stat-method strong{color:var(--ink-2);font-weight:600}
+.stat-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat-block{margin-top:30px;border-top:1.5px solid var(--ink);padding-top:18px}
+.stat-block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stat-block-head h2{font-family:var(--serif);font-size:22px;margin:0;letter-spacing:.05em}
+.stat-block-head .small{font-size:12px;color:var(--muted)}
+
 /* ===== Footer ===== */
-footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:10px;line-height:1.8;font-family:var(--mono);letter-spacing:.03em}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:11.5px;line-height:1.8;font-family:var(--mono);letter-spacing:.01em}
 .footer-inner{max-width:1180px;margin:0 auto;padding:0 38px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 /* ===== Responsive ===== */
@@ -400,13 +438,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
   .region-layout{grid-template-columns:170px minmax(0,1fr);gap:24px}
 }
 @media (max-width:920px){
-  .app-shell{grid-template-columns:1fr}
-  .rail{position:relative;height:auto;padding:14px 16px 0;display:block;border-right:0;border-bottom:1px solid #000}
-  .brand{flex-direction:row;align-items:center;gap:11px;border-bottom:0;padding:0 0 12px}
+  html,body{max-width:100%;overflow-x:hidden}
+  .app-shell{grid-template-columns:minmax(0,1fr);max-width:100vw}
+  .rail{position:relative;height:auto;min-width:0;max-width:100vw;overflow:hidden;padding:14px 16px 0;display:block;border-right:0;border-bottom:1px solid #000}
+  .brand{flex-direction:row;align-items:center;gap:11px;border-bottom:0;padding:0 0 12px;min-width:0}
+  .brand-text{min-width:0}
   .seal{width:34px;height:34px;font-size:20px}
   .brand-title{font-size:16px}
   .brand-sub{display:none}
-  .nav{flex-direction:row;margin:0 -16px;padding:0 16px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.14);scrollbar-width:none}
+  .nav{flex-direction:row;margin:0 -16px;padding:0 16px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.14);scrollbar-width:none;width:calc(100% + 32px);max-width:100vw}
   .nav::-webkit-scrollbar{display:none}
   .nav-btn{display:flex;align-items:center;gap:7px;padding:11px 13px 10px 0;margin:0 15px 0 0;flex:0 0 auto;border-left:0;border-bottom:2px solid transparent}
   .nav-btn:hover{padding-left:0;border-bottom-color:#6E685C}
@@ -428,6 +468,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
   .prov-item.active{border-left:0;border-bottom-color:var(--accent)}
   .about-grid{grid-template-columns:1fr}
   .spec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stats-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:640px){
   .search-input{font-size:17px}
@@ -435,8 +476,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
   .search-hint,.search-kbd{display:none}
   .nav-btn{margin-right:5px;padding:10px 6px 9px 0;gap:4px}
   .nav-btn .nav-label{font-size:12.5px;letter-spacing:.03em}
-  .nav-btn .nav-no{font-size:8px}
+  .nav-btn .nav-no{font-size:10px}
   .search-suggest{gap:6px}
+  .search-suggest .chip{padding:3px 8px;font-size:11.5px}
   .tab-title{font-size:26px}
   .hero h1{font-size:42px}
   .hero .hero-lead{font-size:14.5px}
@@ -451,12 +493,18 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
   .work-stats{justify-content:flex-start;gap:11px}
   .county-detail{padding:18px 16px}
   .about-card{padding:18px 16px}
+  .tag-stat-list{grid-template-columns:1fr;gap:0}
+  .stat-big b{font-size:36px}
+  .stat-panel-title h2,.stat-block-head h2{font-size:20px}
+  .stat-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat-mini{padding:9px 8px}
+  .stat-mini b{font-size:19px}
   .modal-mask{padding:0;align-items:stretch}
   .modal{width:100%;max-height:100vh;height:100%;border:0;border-top:3px solid var(--ink);padding:24px 20px 28px}
   .modal-title{font-size:25px}
   .meta-grid{grid-template-columns:1fr}
   .modal-close{margin:-8px -4px 6px 10px}
-  .footer-inner{font-size:9px}
+  .footer-inner{font-size:10.5px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -479,7 +527,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
       <button class="nav-btn" data-act="tab" data-val="region"><span class="nav-no">02</span><span class="nav-label">地域浏览</span><span class="nav-en">Geography</span></button>
       <button class="nav-btn" data-act="tab" data-val="works"><span class="nav-no">03</span><span class="nav-label">古籍书目</span><span class="nav-en">Works Cited</span></button>
       <button class="nav-btn" data-act="tab" data-val="specialty"><span class="nav-no">04</span><span class="nav-label">术数标签</span><span class="nav-en">Original Terms</span></button>
-      <button class="nav-btn" data-act="tab" data-val="about"><span class="nav-no">05</span><span class="nav-label">关于数据</span><span class="nav-en">Colophon</span></button>
+      <button class="nav-btn" data-act="tab" data-val="stats"><span class="nav-no">05</span><span class="nav-label">派生统计</span><span class="nav-en">Derived Stats</span></button>
+      <button class="nav-btn" data-act="tab" data-val="about"><span class="nav-no">06</span><span class="nav-label">关于数据</span><span class="nav-en">Colophon</span></button>
     </nav>
     <div class="rail-foot">
       <strong>术数西川斋</strong>
@@ -509,7 +558,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
           <button class="chip" data-act="setq" data-val="堪舆">堪舆</button>
           <button class="chip" data-act="setq" data-val="六壬">六壬</button>
           <button class="chip" data-act="setq" data-val="浙江通志">《浙江通志》</button>
-          <span class="search-hint">简繁通搜 · 省县筛选 · 整理本页码直达</span>
+          <span class="search-hint">简繁通搜 · 省县筛选 · 派生统计</span>
         </div>
       </div>
     </section>
@@ -519,7 +568,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
     <footer>
       <div class="footer-inner">
         <div>《中国历代卜人传》开源数据库 · 术数西川斋校对本（2026-12-18）</div>
-        <div>页码指向整理本 PDF 物理页 · CC BY 4.0 / MIT · <button class="foot-feedback" data-act="feedback-general" type="button">勘误 / 反馈</button></div>
+        <div>页码为整理本页码元数据 · CC BY 4.0 / MIT · <button class="foot-feedback" data-act="feedback-general" type="button">勘误 / 反馈</button></div>
       </div>
     </footer>
   </div>
@@ -535,6 +584,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 
 <script>
 const DATA = __WEB_DATA__;
+const DERIVED = __DERIVED_STATS__;
 const META = DATA.meta;
 const STATS = META.stats;
 /* 公开反馈配置：校对反馈优先邮件；同时保留公众号与 GitHub Issues。 */
@@ -559,10 +609,6 @@ function esc(s){
 }
 function fmt(n){ return Number(n || 0).toLocaleString('en-US'); }
 function encPath(p){ return encodeURI(p).replace(/#/g,'%23'); }
-const PDF_URL = location.protocol === 'file:'
-  ? 'book/' + encPath(META.pdf)
-  : 'https://aka.doubaocdn.com/s/n1kA7MmFPk';
-function pdfHref(page){ return PDF_URL + '#page=' + encodeURIComponent(page); }
 function safeTerms(q){
   return qTokens(q).filter(t => {
     try { return simp(t).length === t.length; } catch(e){ return false; }
@@ -621,11 +667,95 @@ function tradSpan(s){
   if (!s) return '';
   return `<span class="trad">${esc(s)}</span>`;
 }
-function pageLink(page, label){
-  if (!page) return '';
-  return `<a class="btn-pdf" href="${pdfHref(page)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(label || ('PDF 第 ' + page + ' 页'))}</a>`;
-}
 function splitTags(s){ return String(s || '').split('、').map(x => x.trim()).filter(Boolean); }
+
+/* ===== 卷末表原栏字段：按原文内容动态归类（不补写、不改写原文） ===== */
+const META_LABELS = ['官职','字号','身份','科第','师承','里贯','封爵','姓氏','姓名','谥号','异文','亲属','附注'];
+const OFFICE_KW = '(?:参军|祭酒|太史令|钦天监|天监|按察|知府|知县|知州|训导|教谕|教授|司马|御史|郎中|侍郎|尚书|博士|五官正|保章|典术|调衡|少监|监正|监副|吏目|阴阳学正|主簿|县丞|县尉|刺史|太守|守备|都司|将军|校尉|都尉|提举|提点|司天|太医院|直学士|学官|训术|调术|训衡|史官|督师|服官|编修|检讨|修撰|庶吉士|待诏|供奉|中书舍人|舍人|总督|巡抚|布政|同知|通判|推官|判官|司业|助教|学正|主事|员外郎|员外|给事中|佥事|照磨|司务|序班|州牧|县令|县尹|郡守|院判|司铎|积弩将军|监事)';
+const OFFICE_RE = new RegExp(OFFICE_KW);
+const OFFICE_PREFIX_RE = /^(?:官|仕|任|授|拜|除|擢|迁|补|署|知|服官|督师|权|兼|领|摄)/;
+const STUDENT_RE = /(?:诸生|庠生|增生|增广生|附生|廪生|监生|贡生|贡例|例贡|岁贡|恩贡|拔贡|优贡|副贡|选贡|贡士|贡监|附贡|县贡|郡贡|府贡|州贡|廪贡|增贡|生员|庠|游庠|入泮|补廪|补增|秀才|茂才|文童|武童|文生|武生|布衣|处士|隐士|居士|道士|僧人|高士|生郡学|生县学|生府学)/;
+const KE_RE = /(?:进士|举人|乡荐|乡举|贤科|登科|及第|解元|会元|状元|明经|孝廉|副榜|中式|登贤|登仕|贡士)/;
+const STRONG_TAIL_RE = /^(?:号|官|任|仕|封|师|诸生|庠生|增生|增广生|附生|廪生|监生|贡生|贡例|例贡|岁贡|恩贡|拔贡|优贡|副贡|选贡|附贡|县贡|进士|举人|乡荐|乡举|贤科|登科|及第|解元|会元|状元|明经|孝廉|嘉靖|万历|康熙|乾隆|嘉庆|道光|咸丰|同治|光绪|宣统|顺治|雍正|隆庆|正德|弘治|成化|天顺|景泰|正统|宣德|永乐|洪武|崇祯|天启|泰昌|光宗|天保|天监|服官|督师|太医|钦天|阴阳|太史|保章|翰林|兵部|吏部|户部|礼部|刑部|工部|中书|光禄|鸿胪|大理|太常|太仆|宗正|一作|一本|字|名|姓|谥|赐号|别号|自号|道士|僧人|[一二三四五六七八九十百]+年)/;
+const OFFICE_VERB_RE = new RegExp('(?:初|中|末|间)?(?:授|任|官|除|擢|迁|补|署|知|仕)[^，。；]{0,8}(?:'+OFFICE_KW+'|令|丞|尉|守|尹|牧|正|副|监|使)');
+
+function splitOfficialSegments(v, courtesy){
+  const raw = String(v || '').replace(/\u3000/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const out = [];
+  function push(seg){
+    seg = seg.trim();
+    if (!seg) return;
+    if (courtesy && seg.startsWith('字' + courtesy)){
+      out.push('字' + courtesy);
+      const rest = seg.slice(1 + courtesy.length).trim();
+      if (rest) push(rest);
+      return;
+    }
+    if (seg.startsWith('字') && seg.length >= 4){
+      const m = seg.match(/^(字[\u4e00-\u9fff]{1,2})(.{2,})$/);
+      if (m && STRONG_TAIL_RE.test(m[2])){ out.push(m[1]); push(m[2]); return; }
+    }
+    out.push(seg);
+  }
+  raw.forEach(push);
+  return out;
+}
+function classifyOfficialPart(s){
+  s = s.trim();
+  if (!s) return null;
+  if (/^谥/.test(s)) return {label:'谥号', value:s};
+  if (/^(?:一本|一作|照一本|又作)/.test(s) || /一本作|一本$/.test(s)) return {label:'异文', value:s};
+  if (s.startsWith('本姓') || (s.endsWith('氏') && s.length <= 4 && !s.includes('字'))) return {label:'姓氏', value:s};
+  if (/^(?:原名|初名|本名|一名|名)/.test(s)) return {label:'姓名', value:s};
+  if (/^(?:字|号|赐号|别号|自号|晚号)/.test(s) || (s.includes('字') && s.length <= 6 && /字[\u4e00-\u9fff]/.test(s))) return {label:'字号', value:s};
+  if (/^(?:师|从|受业|问业)/.test(s) || /(?:师事|师从|弟子|门人|高弟|高足|负笈|受业|问业)/.test(s)) return {label:'师承', value:s};
+  if (/^封/.test(s) || /(?:封|赠).{0,4}(?:侯|伯|子|男|公|君)/.test(s)) return {label:'封爵', value:s};
+  if (OFFICE_PREFIX_RE.test(s)) return {label:'官职', value:s};
+  if (OFFICE_VERB_RE.test(s)) return {label:'官职', value:s};
+  if (STUDENT_RE.test(s) && !/(?:学正|教授|教谕|训导|监正|司令|司马|司天)/.test(s)) return {label:'身份', value:s};
+  if (KE_RE.test(s)) return {label:'科第', value:s};
+  if (/^[\u4e00-\u9fff]{1,8}(?:人|县人|郡人|府人|州人|籍)$/.test(s) && !/(?:行人|客人|商人|道人|僧人|山人|先生)$/.test(s)) return {label:'里贯', value:s};
+  if (OFFICE_RE.test(s) || /(?:学官|服官|督师|史官)/.test(s)) return {label:'官职', value:s};
+  if (STUDENT_RE.test(s)) return {label:'身份', value:s};
+  if (/(?:之婿|之子|之孙|之侄|之兄|之弟|之妻|之女)$/.test(s)) return {label:'亲属', value:s};
+  if (s === '道士' || s === '僧人') return {label:'身份', value:s};
+  return {label:'附注', value:s};
+}
+function parseOfficial(p){
+  if (p._metaParts) return p._metaParts;
+  const raw = String(p.official || '').trim();
+  if (!raw){ p._metaParts = []; return p._metaParts; }
+  const out = [];
+  splitOfficialSegments(raw, p.courtesy || '').forEach(seg => {
+    const part = classifyOfficialPart(seg);
+    if (part) out.push(part);
+  });
+  p._metaParts = out;
+  return p._metaParts;
+}
+function officialPartsForDisplay(p){
+  const parts = parseOfficial(p);
+  const hasHonorific = parts.some(x => x.label === '字号' && p.courtesy && x.value.includes(p.courtesy));
+  if (p.source_type === '卷末表' && p.courtesy && !hasHonorific){
+    return [{label:'字号', value:'字' + p.courtesy}, ...parts];
+  }
+  return parts;
+}
+function metaTagHtml(part){
+  const cls = (part.label === '官职' || part.label === '封爵') ? 'gold' : '';
+  return `<span class="tag ${cls}"><span class="tag-k">${esc(part.label)}</span>${esc(part.value)}</span>`;
+}
+function officialTagsHtml(p){
+  const parts = officialPartsForDisplay(p);
+  if (!parts.length) return '';
+  const grouped = [];
+  parts.forEach(part => {
+    const prev = grouped.find(x => x.label === part.label);
+    if (prev) prev.value += ' · ' + part.value;
+    else grouped.push({label:part.label, value:part.value});
+  });
+  return grouped.map(metaTagHtml).join('');
+}
 
 /* ===== 索引 ===== */
 const PERSON_BY_ID = new Map();
@@ -708,23 +838,26 @@ function personRow(p, q){
   const tags = rawTags.map(t => `<span class="tag">${esc(t)}</span>`).join('');
   const srcCls = p.source_type === '正文' ? 'green' : (p.source_type === '正文提及' ? 'red' : 'gold');
   const court = matchedCourtesy(p, q);
+  const officialParts = officialPartsForDisplay(p);
+  const officialTags = officialTagsHtml(p);
+  const courtTag = court && !officialParts.some(x => x.label === '字号' && x.value.includes(court))
+    ? `<span class="tag gold"><span class="tag-k">字号</span>字${esc(court)}</span>` : '';
   const snip = p.bio ? snippet(p.bio, q, 118) : (p.citation_text ? hl(p.citation_text, q) : '');
+  const pageNote = p.page_book ? `书页 ${p.page_book}` : (p.page ? `整理页 ${p.page}` : '');
   return `<div class="p-row" data-act="person" data-id="${p.id}" tabindex="0" role="button">
     <span class="p-uid">${esc(p.uid || ('#' + p.id))}</span>
     <div class="p-main">
       <div class="p-line1">
         <span class="p-name">${hl(p.name, q)}</span>${nameTrad}
         <span class="tag ${srcCls}">${esc(p.source_type)}</span>
-        ${court ? `<span class="tag gold">字${esc(court)}</span>` : ''}
-        ${p.official && p.official !== ('字' + (p.courtesy || '')) ? `<span class="tag gold">${esc(p.official)}</span>` : ''}
+        ${officialTags}${courtTag}
       </div>
       <div class="p-meta">${metaParts.map(x => esc(x)).join(' · ')}</div>
       ${tags ? `<div class="p-tags">${tags}</div>` : ''}
       ${snip ? `<div class="p-snip">${snip}</div>` : ''}
     </div>
     <div class="p-side">
-      ${pageLink(p.page, 'PDF 第 ' + p.page + ' 页')}
-      ${p.page_book ? `<span class="page-chip">书页 ${p.page_book}</span>` : ''}
+      ${pageNote ? `<span class="page-chip">${pageNote}</span>` : ''}
     </div>
   </div>`;
 }
@@ -752,11 +885,12 @@ function renderOverview(){
       <h1>中国历代<br><em>卜人传</em></h1>
       <p class="hero-lead">从上古到民国，五千年间观象、卜筮与相人的一部人物总录。</p>
       <p>依据袁树珊《中国历代卜人传》术数西川斋简体横排校对本整理，将正文人物、卷末《中国历代卜人表》、地域沿革与征引古籍拆分为可检索、可下载、可持续迭代的开源数据库。</p>
-      <p>支持<b>繁体、简体任意字符</b>检索，支持<b>省—县筛选</b>、<b>古今地名别名</b>、<b>原文术数标签</b>与<b>古籍出处</b>查询；人物与县名均可一键跳转到整理本 PDF 的对应页码。</p>
+      <p>支持<b>繁体、简体任意字符</b>检索，支持<b>省—县筛选</b>、<b>古今地名别名</b>、<b>原文术数标签</b>与<b>古籍出处</b>查询；另设「派生统计」，可查看卷末表身份分类与全书术数标签的独立核算结果。</p>
       <div class="hero-actions">
         <button class="btn primary" data-act="focus-search">开始检索</button>
         <button class="btn" data-act="tab" data-val="region">按地域浏览</button>
         <button class="btn" data-act="tab" data-val="works">查古籍书目</button>
+        <button class="btn" data-act="tab" data-val="stats">派生统计</button>
       </div>
     </div>
     <aside class="hero-ledger" aria-label="数据库概览">
@@ -769,11 +903,11 @@ function renderOverview(){
           <div class="stat-card"><div class="stat-num">${fmt(DATA.locations.length)}</div><div class="stat-label">地域条目</div><div class="stat-desc">${fmt(PROVINCES.length)} 省 · 含古今别名</div></div>
         </div>
       </div>
-      <div class="hero-ledger-foot"><span>PDF ${fmt(META.pdf_pages)} PAGES</span><span>CC BY 4.0 / MIT</span></div>
+      <div class="hero-ledger-foot"><span>DERIVED STATS · 身份 / 术数</span><span>CC BY 4.0 / MIT</span></div>
     </aside>
   </div>
   <div class="hero-strip">
-    <span>袁树珊 原著</span><span>术数西川斋 简体横排校对本</span><span>2026-12-18 · ${fmt(META.pdf_pages)} 页</span><span>繁简通搜</span><span>开源可下载</span>
+    <span>袁树珊 原著</span><span>术数西川斋 简体横排校对本</span><span>2026-12-18 校对本</span><span>繁简通搜</span><span>身份 · 术数派生统计</span><span>开源可下载</span>
   </div>
 
   <div class="section-block block">
@@ -800,9 +934,9 @@ function renderOverview(){
         <li><b>搜人物：</b>输入姓名、字号、朝代、县名或术数关键词，繁简均可；例如「張譽星」会自动按「张誉星」检索，「张星元」可定位本名张世宝（字星元）。</li>
         <li><b>按地域：</b>选择省—县查看该地人物；县名支持今地名别名，如「南京」可定位江宁、上元等县。</li>
         <li><b>查古籍：</b>按书名、别名或分类浏览征引书目，查看每种书被哪些人物引用。</li>
-        <li><b>页码直达：</b>人物与县名右侧的「PDF 第 N 页」直接打开 2026-12-18 整理本对应页。</li>
+        <li><b>派生统计：</b>查看卷末表人物的身份分类（有官职 / 生员 / 其它）与全书 36 类术数标签的独立核算结果，均不改动原文。</li>
       </ul>
-      <div class="section-hint">整理本共 ${fmt(META.pdf_pages)} 页 PDF；物理页与书页相差 ${META.page_offset} 页。</div>
+      <div class="section-hint">整理本共 ${fmt(META.pdf_pages)} 页；物理页与书页相差 ${META.page_offset} 页，页码仅作条目元数据引用。</div>
     </div>
   </div>`;
 }
@@ -921,7 +1055,7 @@ function countyCard(l, q){
   return `<button class="county-card" data-act="select-county" data-prov="${esc(l.province)}" data-county="${esc(l.county)}">
     <div class="county-name">${hl(l.county, q)}${trad}</div>
     <div class="county-alias" title="${esc(l.aliases || '')}">${l.province ? esc(l.province) : ''}${aliases ? ' · 今 ' + esc(aliases) : ''}</div>
-    <div class="county-count"><span>正文 <b>${l.bio_count}</b></span><span>卷末表 <b>${l.table_count}</b></span><span>PDF <b>${l.page || '—'}</b></span></div>
+    <div class="county-count"><span>正文 <b>${l.bio_count}</b></span><span>卷末表 <b>${l.table_count}</b></span><span>合计 <b>${l.total_count != null ? l.total_count : ((l.bio_count || 0) + (l.table_count || 0))}</b></span></div>
   </button>`;
 }
 
@@ -965,7 +1099,6 @@ function renderRegion(){
           <span class="tag">正文 ${selected.bio_count} 人</span>
           <span class="tag gold">卷末表 ${selected.table_count} 人</span>
           <button class="btn sm" data-act="feedback-region" data-prov="${esc(selected.province)}" data-county="${esc(selected.county)}">纠错 / 存疑</button>
-          ${pageLink(selected.page, '打开整理本 PDF 第 ' + selected.page + ' 页')}
         </div>
       </div>
       ${selected.intro ? `<div class="county-intro">${esc(selected.intro)}</div>` : ''}
@@ -973,13 +1106,13 @@ function renderRegion(){
       <div class="card-list">${persons.map(p => personRow(p, '')).join('')}</div>
     </div>`;
   } else {
-    detail = `<div class="empty" style="margin-top:16px"><div class="big">选择一个县，查看沿革、人物与页码</div><div>上方为该省全部县邑；点击任意卡片展开该县详情。</div></div>`;
+    detail = `<div class="empty" style="margin-top:16px"><div class="big">选择一个县，查看沿革与人物</div><div>上方为该省全部县邑；点击任意卡片展开该县详情。</div></div>`;
   }
 
   return `<div class="tab-kicker">02 / 地域浏览</div>
     <div class="tab-head">
       <div><h1 class="tab-title">按省县寻人</h1>
-      <div class="tab-sub">人物按原书所标省县归并；兼容古今地名（如江宁县 ↔ 南京）。选择县邑可查看沿革小序、人物列表及整理本页码。</div></div>
+      <div class="tab-sub">人物按原书所标省县归并；兼容古今地名（如江宁县 ↔ 南京）。选择县邑可查看沿革小序与人物列表。</div></div>
     </div>
     <div class="region-layout">
       <aside class="prov-panel" aria-label="省份列表">${provItems}</aside>
@@ -992,7 +1125,7 @@ function renderRegion(){
         <div class="county-grid">${provLocs.map(l => `<button class="county-card ${state.county === l.county ? 'active' : ''}" data-act="select-county" data-prov="${esc(l.province)}" data-county="${esc(l.county)}">
             <div class="county-name">${esc(l.county)}${l.county_trad && l.county_trad !== l.county ? tradSpan(l.county_trad) : ''}</div>
             <div class="county-alias">${l.aliases ? '今 ' + esc(l.aliases.split('、').slice(0,3).join('、')) : (l.category === '卷末表' ? '仅见卷末表' : '')}</div>
-            <div class="county-count"><span>正文 <b>${l.bio_count}</b></span><span>表 <b>${l.table_count}</b></span><span>PDF <b>${l.page || '—'}</b></span></div>
+            <div class="county-count"><span>正文 <b>${l.bio_count}</b></span><span>表 <b>${l.table_count}</b></span><span>合计 <b>${l.total_count != null ? l.total_count : ((l.bio_count || 0) + (l.table_count || 0))}</b></span></div>
           </button>`).join('')}</div>
         ${provUnplaced.length ? `<div style="margin-top:18px">
           <div class="mini-head">原文只标省名、未详县邑 <span class="muted small" style="font-weight:400">共 ${provUnplaced.length} 条</span></div>
@@ -1064,6 +1197,92 @@ function renderSpecialty(){
     ${persons.length > shown.length ? `<div class="load-more"><button class="btn" data-act="more-spec">显示更多（已显示 ${shown.length} / ${fmt(persons.length)}）</button></div>` : ''}`;
 }
 
+/* ===== 派生统计页 ===== */
+function renderDerived(){
+  const D = DERIVED || {};
+  const idS = D['身份分类'] || {};
+  const tagS = D['术数标签'] || {};
+  const dist = idS['分布'] || {};
+  const idOrder = ['有官职','生员','其它'];
+  const idTotal = Number(idS['总人数'] || 0);
+  const idBars = idOrder.map((name, i) => {
+    const item = dist[name] || {};
+    const n = Number(item['人数'] || 0);
+    const pct = Number(item['占比'] || 0);
+    const fill = ['', 'teal', 'stone'][i] || '';
+    return `<div class="hbar-row">
+      <div class="hbar-top"><span class="hbar-name">${esc(name)}</span><span class="hbar-val">${fmt(n)} 人 <em>· ${pct.toFixed(2)}%</em></span></div>
+      <div class="hbar-track"><span class="hbar-fill ${fill}" style="width:${Math.max(1.5, pct)}%"></span></div>
+    </div>`;
+  }).join('');
+
+  const tagCounts = Object.keys(tagS['统一标签人数'] || {}).map(k => [k, Number(tagS['统一标签人数'][k] || 0)])
+    .sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'));
+  const tagMax = tagCounts.length ? tagCounts[0][1] : 1;
+  const tagRows = tagCounts.map(([name, n], i) => `<div class="tag-stat ${i < 3 ? 'top' : ''}">
+      <span class="ts-name">${esc(name)}</span>
+      <span class="ts-track"><span class="ts-fill" style="width:${Math.max(1.5, n / tagMax * 100)}%"></span></span>
+      <span class="ts-count">${fmt(n)}</span>
+    </div>`).join('');
+
+  const rawCounts = Object.keys(tagS['原词人数含表录'] || {}).map(k => [k, Number(tagS['原词人数含表录'][k] || 0)])
+    .sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh'));
+  const rawRows = rawCounts.map(([name, n]) => `<div class="tag-stat">
+      <span class="ts-name">${esc(name)}</span>
+      <span class="ts-track"><span class="ts-fill" style="width:${Math.max(1.5, n / (rawCounts[0] ? rawCounts[0][1] : 1) * 100)}%"></span></span>
+      <span class="ts-count">${fmt(n)}</span>
+    </div>`).join('');
+
+  const tagTotal = Number(tagS['总人数'] || idTotal || 0);
+  const tagged = Number(tagS['有标签人数'] || 0);
+  const untagged = Number(tagS['无标签人数'] || 0);
+  const inferred = Number(tagS['正文推断人数'] || 0);
+  const mentions = Number(tagS['标签总人次'] || 0);
+  const taggedPct = tagTotal ? (tagged / tagTotal * 100) : 0;
+  const dl = [
+    ['data/derived/派生统计摘要.json','派生统计摘要','json'],
+    [idS['证据表'] || 'data/derived/人物身份分类.csv','身份分类明细表','csv'],
+    [tagS['证据表'] || 'data/derived/人物术数标签_正文推断与表录合并.csv','术数标签明细表','csv'],
+  ].map(([p,n,e]) => `<a class="dl" href="${encPath(p)}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="ext">${e}</span></a>`).join('');
+
+  return `<div class="tab-kicker">05 / 派生统计</div>
+    <div class="tab-head">
+      <div><h1 class="tab-title">身份与术数派生统计</h1>
+      <div class="tab-sub">独立核算的统计层：身份分类基于原文对人物身份、任官与科第的明确表述；术数标签按「最小原则」由正文与卷末表归并到统一 36 类词表。两项结果均单独保存，不改动原文与主数据库。</div></div>
+    </div>
+    <div class="stats-grid">
+      <section class="stat-panel" aria-label="身份分类">
+        <div class="stat-panel-title"><h2>身份分类</h2><span class="stat-sum">全库 ${fmt(idTotal)} 人</span></div>
+        <div class="stat-big"><b>${fmt(idTotal)}</b><span>条人物记录纳入身份三分统计</span></div>
+        <div class="stat-caption">按原文是否明确记载官职或生员身份，分为「有官职」「生员」「其它」三类；有官职与生员可各自单独计数，不合并。</div>
+        <div class="hbar-list">${idBars}</div>
+        <div class="stat-method"><p><strong>口径：</strong>${esc(idS['统计口径'] || '')}</p></div>
+        <div class="stat-downloads"><a class="dl" href="${encPath(idS['证据表'] || 'data/derived/人物身份分类.csv')}" target="_blank" rel="noopener"><span>逐人身份分类与判定依据</span><span class="ext">csv</span></a></div>
+      </section>
+      <section class="stat-panel" aria-label="术数标签">
+        <div class="stat-panel-title"><h2>术数标签</h2><span class="stat-sum">统一 ${fmt(tagCounts.length)} 类</span></div>
+        <div class="stat-big"><b>${fmt(tagged)}</b><span>人有术数标签 · ${taggedPct.toFixed(2)}%</span></div>
+        <div class="stat-caption">全书 ${fmt(tagTotal)} 条人物记录中，${fmt(tagged)} 人至少有一个术数标签，${fmt(untagged)} 人暂无标签；标签总人次 ${fmt(mentions)}（一人可有多标签）。</div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><b>${fmt(tagged)}</b><span>有标签人数</span></div>
+          <div class="stat-mini"><b>${fmt(untagged)}</b><span>无标签人数</span></div>
+          <div class="stat-mini"><b>${fmt(inferred)}</b><span>正文推断人数</span></div>
+        </div>
+        <div class="tag-stat-list">${tagRows}</div>
+        <div class="stat-method"><p><strong>口径：</strong>${esc(tagS['口径'] || '')}</p></div>
+      </section>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-head"><h2>归并前原词统计</h2><span class="small">卷末表原词保留 · 共 ${fmt(rawCounts.length)} 项</span></div>
+      <details class="orphans" style="margin-top:12px">
+        <summary>展开查看归并前的全部原词与人数</summary>
+        <div class="tag-stat-list" style="margin-top:10px">${rawRows}</div>
+      </details>
+      <div class="stat-method"><p>说明：统一标签词表中的「相人」「太素脉法」「择日」「棋卜」分别合并了原词中的「相术」「太素」「择吉」「棋数」；其余原词保持原样。术数标签统计为统计用途的独立标记，不回写原文，也不改变「术数标签」栏目所展示的卷末表原词。</p></div>
+      <div class="stat-downloads">${dl}</div>
+    </div>`;
+}
+
 /* ===== 关于页 ===== */
 function renderAbout(){
   const bib = STATS.bibliography_unique_works;
@@ -1080,7 +1299,7 @@ function renderAbout(){
     ['data/术数分类.csv','原文术数标签统计','csv'],
     ['data/引用书目_原目.csv','原书征引书目','csv'],
   ].map(([p,n,e]) => `<a class="dl" href="${encPath(p)}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="ext">${e}</span></a>`).join('');
-  return `<div class="tab-kicker">05 / 数据说明</div>
+  return `<div class="tab-kicker">06 / 数据说明</div>
     <div class="tab-head">
       <div><h1 class="tab-title">关于这个数据库</h1>
       <div class="tab-sub">一个可长期维护、可 Fork、可增量修订的《中国历代卜人传》人物与古籍引用数据层。</div></div>
@@ -1088,8 +1307,8 @@ function renderAbout(){
     <div class="about-grid">
       <div class="about-card">
         <h2>底本与版本</h2>
-        <p>原书：袁树珊《中国历代卜人传》。整理本：<b>《中国历代卜人传》简体横排，术数西川斋校对</b>（2026-12-18，PDF ${fmt(META.pdf_pages)} 页）。</p>
-        <p><b>所有页码跳转均指向该整理本 PDF 物理页。</b></p>
+        <p>原书：袁树珊《中国历代卜人传》。整理本：<b>《中国历代卜人传》简体横排，术数西川斋校对</b>（2026-12-18，1,487 页）。</p>
+        <p>整理本共 ${fmt(META.pdf_pages)} 页。为保持页面可长期维护，页面不提供 PDF 外链打开入口，仅保留整理本页数与页码元数据，供回查对应整理本。</p>
         <dl class="kv">
           <dt>人物记录</dt><dd>正文独立条目 ${fmt(STATS.bio_entries)} 条 + 文内提及 ${fmt(STATS.bio_inline_mentions)} 处 + 卷末表 ${fmt(STATS.table_rows)} 条 = ${fmt(DATA.persons.length)} 条；合并去重 ${fmt(STATS.union_unique_names)} 个姓名。</dd>
           <dt>原书征引书目</dt><dd>原书目原始题名 ${fmt(STATS.bibliography_original_title)} 个（著录条目 ${fmt(STATS.bibliography_listed_entries)} 条），去重 ${fmt(STATS.bibliography_unique_works)} 种。</dd>
@@ -1099,16 +1318,18 @@ function renderAbout(){
         </dl>
       </div>
       <div class="about-card">
-        <h2>使用与跳转规则</h2>
+        <h2>使用与数据说明</h2>
         <ul>
           <li><b>繁简通搜：</b>前端内置约 ${Object.keys(T2S).length} 个繁→简单字映射；输入繁体或简体、任意字符均可匹配姓名、地名、朝代、术数标签、传记与出处。</li>
           <li><b>今地名别名：</b>县名附带常用今地名与古县别名，可兼容今地名检索。</li>
-          <li><b>页码公式：</b>PDF 物理页 = 书页 + ${META.page_offset}（整理本前置页共 ${META.page_offset} 页）。</li>
-          <li><b>人物详情：</b>正文人物展示传记原文与原始出处；卷末表人物展示官职、擅长术数原文、出处与所在页。</li>
+          <li><b>页码记录：</b>整理本物理页 = 书页 + ${META.page_offset}（前置页共 ${META.page_offset} 页）；页面仅保留页码元数据，不提供 PDF 外链。</li>
+          <li><b>人物详情：</b>正文人物展示传记原文与原始出处；卷末表人物展示原表信息（按原文内容自动标注官职、字号、身份、科第、师承、里贯等）、擅长术数原文、出处与所在页。</li>
+          <li><b>派生统计：</b>「派生统计」页单独展示身份分类与统一 36 类术数标签的核算结果，不修改原文与主数据库。</li>
           <li><b>古籍详情：</b>可查看该书关联的正文人物与卷末表人物。</li>
         </ul>
         <h3>数据下载</h3>
         <div class="dl-grid">${dl}</div>
+        <p style="margin-top:12px"><button class="btn sm" data-act="tab" data-val="stats">查看身份分类与术数标签派生统计 →</button></p>
       </div>
       <div class="about-card">
         <h2>字段结构（核心表）</h2>
@@ -1118,7 +1339,7 @@ function renderAbout(){
           <tbody>
             <tr><td>persons</td><td>人物总表。id、uid（B 正文条目 / M 文内提及 / T 卷末表）、source_type、name、name_trad、dynasty、province、county、category、volume、entry_type、official_title、courtesy（原文本名后的表字）、search_aliases（检索用：表字及姓+表字）、specialty_raw（卷末表「擅长术数」原文）、specialty_norm（兼容字段）、bio_text、citation_text、passage_id、page_physical、page_printed。</td></tr>
             <tr><td>inline_mentions</td><td>文内提及专表。保存他篇传记中的人名标引（如孔子传内易学传承一段），含上下文与页码。</td></tr>
-            <tr><td>passages</td><td>篇章正文。保留段落文本、卷次、省县与 PDF 页码；正文人物通过 passage_id 回指。</td></tr>
+            <tr><td>passages</td><td>篇章正文。保留段落文本、卷次、省县与整理本页码；正文人物通过 passage_id 回指。</td></tr>
             <tr><td>citations / citation_works</td><td>出处标引与古籍关联。保留 raw_text 原样；citation_works 记录出处与古籍题名的关联。</td></tr>
             <tr><td>works</td><td>古籍总表。title、title_trad、category、in_bibliography、bibliography_order、aliases、bio_mentions、table_mentions、total_mentions、person_count。</td></tr>
             <tr><td>locations / provinces</td><td>地域与省份。county、county_trad、aliases、intro（沿革小序）、bio_count、table_count、page_physical。</td></tr>
@@ -1129,7 +1350,8 @@ function renderAbout(){
       <div class="about-card">
         <h2>边界与已知局限</h2>
         <ul>
-          <li><b>术数标签：</b>仅保留卷末《中国历代卜人表》「擅长术数」栏原文；正文人物不另打标签、不归并归类。</li>
+          <li><b>卷末表术数标签：</b>主数据仅保留卷末《中国历代卜人表》「擅长术数」栏原文，不归并、不改写。</li>
+          <li><b>派生统计：</b>另在「派生统计」页展示身份分类与统一 36 类术数标签的独立核算，结果单独保存在 <code>data/derived/</code>，不回写原文与主数据。</li>
           <li><b>地名：</b>按原书所标省县归类，县名附今地名别名，便于检索。</li>
           <li><b>原书覆盖边界：</b>原书以清代民国方志为主要取材范围，远非历代术数人物全备；本库只整理该书内容。</li>
           <li><b>校勘本：</b>本库以术数西川斋校对本为底本；欢迎提交修订。</li>
@@ -1152,6 +1374,7 @@ function render(){
   else if (state.tab === 'region') html = renderRegion();
   else if (state.tab === 'works') html = renderWorks();
   else if (state.tab === 'specialty') html = renderSpecialty();
+  else if (state.tab === 'stats') html = renderDerived();
   else if (state.tab === 'about') html = renderAbout();
   mainEl.innerHTML = html;
 }
@@ -1168,6 +1391,19 @@ function openPerson(id, fromBack){
   const nameTrad = p.name_trad && p.name_trad !== p.name ? tradSpan(p.name_trad) : '';
   const srcCls = p.source_type === '正文' ? 'green' : (p.source_type === '正文提及' ? 'red' : 'gold');
   const geoText = geoLabel(p);
+  const parts = officialPartsForDisplay(p);
+  const grouped = [];
+  parts.forEach(part => {
+    const prev = grouped.find(x => x.label === part.label);
+    if (prev) prev.value += ' · ' + part.value;
+    else grouped.push({label:part.label, value:part.value});
+  });
+  if (p.courtesy && !parts.some(x => x.label === '字号' && x.value.includes(p.courtesy))){
+    const honor = grouped.find(x => x.label === '字号');
+    if (honor) honor.value = '字' + p.courtesy + ' · ' + honor.value;
+    else grouped.unshift({label:'字号', value:'字' + p.courtesy});
+  }
+  const officialMeta = grouped.map(part => `<div class="meta-item"><span class="k">${esc(part.label)}</span><span class="v">${esc(part.value)}</span></div>`).join('');
   let html = `<div class="modal-kicker">人物条目 · ${esc(p.uid)}</div>
     <h2 class="modal-title">${esc(p.name)}${nameTrad}</h2>
     <div class="modal-badges">
@@ -1177,9 +1413,8 @@ function openPerson(id, fromBack){
       <div class="meta-item"><span class="k">朝代</span><span class="v">${esc(p.dynasty || '—')}</span></div>
       <div class="meta-item"><span class="k">地域</span><span class="v">${esc(geoText)}</span></div>
       <div class="meta-item"><span class="k">卷次</span><span class="v">${esc(p.volume || '—')}</span></div>
-      <div class="meta-item"><span class="k">页码</span><span class="v">PDF 第 ${p.page || '—'} 页${p.page_book ? ' · 书页 ' + p.page_book : ''}</span></div>
-      ${p.courtesy ? `<div class="meta-item"><span class="k">表字</span><span class="v">${esc(p.courtesy)}</span></div>` : ''}
-      ${p.official && p.official !== ('字' + (p.courtesy || '')) ? `<div class="meta-item"><span class="k">官职</span><span class="v">${esc(p.official)}</span></div>` : ''}
+      <div class="meta-item"><span class="k">页码</span><span class="v">整理本第 ${p.page || '—'} 页${p.page_book ? ' · 书页 ' + p.page_book : ''}</span></div>
+      ${officialMeta}
     </div>`;
   if (p.source_type === '卷末表' && p.specialty_raw){
     const rawTags = splitTags(p.specialty_raw).map(t => `<span class="tag">${esc(t)}</span>`).join('');
@@ -1198,14 +1433,13 @@ function openPerson(id, fromBack){
     html += `<div class="modal-section"><h4>出处</h4><div class="cite-list"><li>${esc(p.citation_text)}</li></div></div>`;
   }
   html += `<div class="modal-actions">
-      ${pageLink(p.page, '打开整理本 PDF 第 ' + p.page + ' 页')}
       ${p.province && p.county ? `<button class="btn" data-act="goto-region" data-prov="${esc(p.province)}" data-county="${esc(p.county)}">查看该县人物</button>` : ''}
       <button class="btn" data-act="feedback-person" data-id="${p.id}">纠错 / 存疑</button>
       ${state.modalStack.length > 1 ? `<button class="btn ghost" data-act="modal-back">← 返回上一条</button>` : ''}
     </div>`;
   modalBody.innerHTML = html;
   openModal();
-  modalEl.scrollTop = 0;
+  const mScroll = modalEl.querySelector('.modal'); if (mScroll) mScroll.scrollTop = 0;
 }
 
 function openWork(id){
@@ -1219,7 +1453,7 @@ function openWork(id){
   const list = persons.slice(0, 200).map(p => `<div class="person-mini" data-act="person" data-id="${p.id}">
       <span><span class="nm">${esc(p.name)}</span> ${p.name_trad && p.name_trad !== p.name ? `<span class="small muted">${esc(p.name_trad)}</span>` : ''}
         <span class="tag ${p.source_type === '正文' ? 'green' : (p.source_type === '正文提及' ? 'red' : 'gold')}" style="margin-left:4px">${esc(p.source_type)}</span></span>
-      <span class="ms">${esc([p.dynasty, p.county || p.category].filter(Boolean).join(' · '))} · PDF 第 ${p.page} 页</span>
+      <span class="ms">${esc([p.dynasty, p.county || p.category].filter(Boolean).join(' · '))}${p.page ? ' · 整理本第 ' + p.page + ' 页' : ''}</span>
     </div>`).join('');
   const bibText = w.in_bib ? `原书《征引书目》第 ${w.order} 种` : '正文引书（原书目未列）';
   modalBody.innerHTML = `<div class="modal-kicker">古籍条目 · 古籍 #${w.id}</div>
@@ -1242,7 +1476,7 @@ function openWork(id){
       ${state.modalStack.length > 1 ? `<button class="btn ghost" data-act="modal-back">← 返回上一条</button>` : ''}
     </div>`;
   openModal();
-  modalEl.scrollTop = 0;
+  const mScroll = modalEl.querySelector('.modal'); if (mScroll) mScroll.scrollTop = 0;
 }
 
 /* ===== 勘误 / 众创反馈 ===== */
@@ -1309,13 +1543,13 @@ function buildFeedbackText(){
     lines.push(`条目：${t.title}`);
     if (t.courtesy) lines.push(`表字：${t.courtesy}`);
     lines.push(`位置：${t.meta}`);
-    if (t.page) lines.push(`页码：PDF 第 ${t.page} 页${t.pageBook ? ' / 书页 ' + t.pageBook : ''}`);
+    if (t.page) lines.push(`页码：整理本第 ${t.page} 页${t.pageBook ? ' / 书页 ' + t.pageBook : ''}`);
     if (t.cite) lines.push(`原书出处：${t.cite}`);
     if (t.excerpt) lines.push(`原文摘录：${t.excerpt}`);
   } else {
     lines.push(`对象：${t.title}`);
     lines.push(`位置：${t.meta}`);
-    if (t.page) lines.push(`页码：PDF 第 ${t.page} 页${t.pageBook ? ' / 书页 ' + t.pageBook : ''}`);
+    if (t.page) lines.push(`页码：整理本第 ${t.page} 页${t.pageBook ? ' / 书页 ' + t.pageBook : ''}`);
     if (t.excerpt) lines.push(`原文摘录：${t.excerpt}`);
   }
   const detail = (f.detail || '').trim();
@@ -1344,7 +1578,7 @@ function openFeedback(kind, extra){
     <div class="modal-badges"><span class="tag green">${esc(target.tag)}</span><span class="tag">结构化复制 · 无需登录</span></div>
     <div class="fb-target">
       <div class="fb-t">${esc(target.title)}</div>
-      <div class="fb-m">${esc(targetMeta)}${target.page ? ` · PDF 第 ${target.page} 页${target.pageBook ? ' / 书页 ' + target.pageBook : ''}` : ''}</div>
+      <div class="fb-m">${esc(targetMeta)}${target.page ? ` · 整理本第 ${target.page} 页${target.pageBook ? ' / 书页 ' + target.pageBook : ''}` : ''}</div>
     </div>
     <div class="fb-row">
       <span class="fb-label">问题类型</span>
@@ -1352,7 +1586,7 @@ function openFeedback(kind, extra){
     </div>
     <div class="fb-row">
       <label class="fb-label" for="fb-detail">问题说明</label>
-      <textarea id="fb-detail" class="fb-textarea" placeholder="哪里错了、哪里存疑、依据是什么；可直接引用原文或 PDF 页码。"></textarea>
+      <textarea id="fb-detail" class="fb-textarea" placeholder="哪里错了、哪里存疑、依据是什么；可直接引用原文或整理本页码。"></textarea>
     </div>
     <div class="fb-row">
       <label class="fb-label" for="fb-suggest">建议修改（可选）</label>
@@ -1370,7 +1604,7 @@ function openFeedback(kind, extra){
     </div>
     <div class="fb-hint">校对反馈最好通过邮件发送：点「复制并打开邮件」即可发给整理者；也可粘贴到公众号「${esc(FEEDBACK.wechat)}」后台对话框，或点「去 GitHub 提交勘误」。反馈只包含当前条目与你填写的内容，不需要登录、不会写入网页。</div>`;
   openModal();
-  modalEl.scrollTop = 0;
+  const mScroll = modalEl.querySelector('.modal'); if (mScroll) mScroll.scrollTop = 0;
 }
 
 function showToast(msg){
@@ -1525,7 +1759,10 @@ document.addEventListener('keydown', e => {
   }
 });
 modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
-qInput.addEventListener('input', () => { setQuery(qInput.value, {scroll:false}); });
+qInput.addEventListener('input', () => {
+  if (qInput.value.trim() && (state.tab === 'stats' || state.tab === 'about')) state.tab = 'search';
+  setQuery(qInput.value, {scroll:false});
+});
 qInput.addEventListener('keydown', e => {
   if (e.key === 'Enter'){
     e.preventDefault();
