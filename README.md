@@ -5,14 +5,29 @@
 <h1 align="center">中国历代卜人传 · 开源数据库</h1>
 
 <p align="center"><strong>从上古到民国，五千年间观象、卜筮与相人的一部人物总录。</strong><br>
-把袁树珊《中国历代卜人传》变成可检索、可筛选、可下载、可持续修订的开源数据层。</p>
+把袁树珊《中国历代卜人传》变成可检索、可筛选、可下载、可持续修订的开放数据层。</p>
 
 <p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ms.md">Bahasa Melayu</a> · <a href="README.th.md">ไทย</a>
+</p>
+
+<p align="center">
+  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
   <img alt="Works: 1,368" src="https://img.shields.io/badge/Works-1%2C368-96672B?style=flat-square">
+  <img alt="Places: 930" src="https://img.shields.io/badge/Places-930-C4442C?style=flat-square">
+  <img alt="Languages: 8" src="https://img.shields.io/badge/README-8%20Languages-2F5D50?style=flat-square">
   <img alt="Offline Ready" src="https://img.shields.io/badge/Web-Offline%20Ready-2F5D50?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>在线检索</strong></a> ·
+  <a href="data/"><strong>数据下载</strong></a> ·
+  <a href="data/数据字典.md"><strong>数据字典</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>参与校勘</strong></a> ·
+  <a href="#联系西川斋"><strong>联系作者</strong></a>
 </p>
 
 > 袁树珊先生编纂的《中国历代卜人传》，是一部为中国历代术数人物立传的总录。本项目以 **术数西川斋校对简体横排整理本（2026-12-18，PDF 1,487 页）** 为底本，把这部书从「可读」推进到「可检索、可统计、可复核、可继续生长」。
@@ -35,14 +50,17 @@
 - **按地域浏览**：26 省 · 930 处地域，按省 → 县逐级浏览；县名下附古今地名别名（如江宁县 → 南京、南京市、江宁区），县详情保留原书沿革小序与人物列表。原书卷首、列女、方外、补遗及部分子目已逐条归位到具体省县；3,434 人有具体省县，4 人原文仅称省（页面标「县未详」），5 人无线索（页面标「籍贯待考」），不以章节名充当地域，也不臆造县名。
 - **按原文标签与古籍查找**：40 个卷末表「擅长术数」栏原词（不改写归类）、1,368 个古籍题名；古籍详情列出关联人物与引用次数，并标注原书目与正文补目。
 - **人物详情可追溯**：区分「正文」「正文提及」「卷末表」三种来源；居中展开的详情层展示原文、表字、官职、卷末表原文标签与原始出处，一键跳转整理本 PDF 对应页；不显示机器提取标签、MD 来源行或推导书名。
-- **站内一键勘误**：人物、古籍、县邑详情均有「纠错 / 存疑」入口，自动带入条目编号、原文摘录、页码与页面链接；可选问题类型、填写意见后一键复制结构化文本，直接粘贴到公众号「术数西川斋」后台或邮件发送，无需登录与后端。
+- **站内一键勘误**：人物、古籍、县邑详情均有「纠错 / 存疑」入口，自动带入条目编号、原文摘录、页码与页面链接；可选问题类型、填写意见后一键复制结构化文本，直接粘贴到公众号「术数西川斋」后台或提交到 GitHub Issues，无需登录与后端。
 - **离线即开即用**：`index.html` 内联全部数据，无需后端、无需联网、无追踪；保持目录结构不变，双击即可打开。
 - **数据与界面分离**：浏览器之外还有 SQLite（11 张表）、CSV 与 JSON；适合做量化统计、地图可视化、知识图谱与更多衍生项目。
+- **文档多语言**：README 提供简体中文、English、日本語、한국어、Français、Español、Bahasa Melayu 与ไทย 八种语言版本，方便不同语言的研究者与读者了解和使用。
 
 ## 界面预览
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="中国历代卜人传检索站首页" width="100%">
+  <a href="https://westernwaterfall.github.io/burenzhuan/">
+    <img src="docs/screenshot.png" alt="中国历代卜人传检索站首页" width="100%">
+  </a>
 </p>
 
 <p align="center"><sub>首页：粘性检索带 · Archive Index 统计账本 · 原文术数标签细线索引 · 地域分布</sub></p>
@@ -106,15 +124,18 @@ LIMIT 20;
 
 ```text
 中国历代卜人传_开源数据库/
-├── index.html                   # 离线单页检索站（数据内联，约 4.2 MiB）
-├── README.md
+├── index.html                   # 离线单页检索站（数据内联，约 4.3 MiB）
+├── README.md                    # 简体中文说明（默认）
+├── README.en.md / .ja.md / .ko.md
+├── README.fr.md / .es.md / .ms.md / .th.md
 ├── DESIGN.md                    # 设计语言与组件规范
 ├── CONTRIBUTING.md              # 贡献指南
 ├── CITATION.cff                 # GitHub 引用元数据
 ├── LICENSE
 ├── docs/
 │   ├── cover.png                # README 头图
-│   └── screenshot.png           # 检索站首页截图
+│   ├── screenshot.png           # 检索站首页截图
+│   └── wechat-qr.jpg            # 西川斋微信二维码
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # 勘误 / 存疑反馈 Issue 模板
@@ -126,7 +147,7 @@ LIMIT 20;
 │   ├── 人物.csv                 # 3,443 条人物记录
 │   ├── 文内提及.csv             # 24 条文内提及专表
 │   ├── 篇章.csv
-│   ├── 地域.csv
+│   ├── 地域.csv                 # 930 处地域
 │   ├── 省份.csv
 │   ├── 古籍.csv
 │   ├── 出处标引.csv
@@ -134,6 +155,7 @@ LIMIT 20;
 │   └── 引用书目_原目.csv
 └── source/
     ├── build_database.py        # 解析源稿 + 校验 PDF 页码 → SQLite / CSV / JSON
+    ├── locality_overrides.py    # 非省县章节与缺县条目的地域归位表
     ├── page_template.html       # 检索站模板（__WEB_DATA__ 占位）
     └── build_web.py             # 注入数据生成 index.html
 ```
@@ -148,7 +170,7 @@ LIMIT 20;
 |---|---|
 | `persons` | 3,443 条人物主表；`uid` 以 `B`（正文）、`M`（文内提及）、`T`（卷末表）区分来源；含 `courtesy`（原文表字）与 `search_aliases`（表字 / 姓+表字检索别名） |
 | `person_specialties` | 人物 × 卷末表原文术数标签，共 865 行；标签保留原词（如相人、星命、奇遁），不改写归类 |
-| `provinces` / `locations` | 26 省 / 910 处地域；含繁体名、古今别名、沿革小序与页码 |
+| `provinces` / `locations` | 26 省 / 930 处地域；含繁体名、古今别名、沿革小序与页码 |
 | `passages` | 2,619 个篇章段落，保留卷次、标题、正文与起始页 |
 | `works` | 1,368 个古籍题名，含分类、原书目顺序、别名与引用计数 |
 | `citations` / `citation_works` / `table_works` | 出处标引及正文/卷末表与古籍题名的关联 |
@@ -186,14 +208,16 @@ python source/build_web.py
 这个项目不打算停在「一本书的数据化」，而是作为长期公共档案持续迭代：
 
 - [x] 完成《中国历代卜人传》整理本的结构化与离线检索站
+- [x] 完成 184 条地域归位与重复县目合并，人物地域全部落到省 / 县（无法考实者明确标注）
+- [x] 建立站内一键结构化勘误、GitHub Issue 模板与公众号反馈路径
+- [x] README 多语言（8 种语言）
 - [ ] 从方志、正史与术数文献中补录整理本未覆盖的人物
 - [ ] 接续民国中后期至今近百年的人物空白
 - [ ] 全量历史地名沿革与古今地名对照校订
 - [ ] 古籍同书异名、丛书本合并规则的人工复核
 - [ ] 发布版本化的静态 JSON API 与定期数据包
-- [x] 建立站内一键结构化勘误、GitHub Issue 模板与邮件 / 公众号反馈路径
 - [ ] 建立可追溯的社区修订记录与定期合并公示
-- [ ] 英文界面与国际化
+- [ ] 英文检索界面与国际化
 
 ## 参与贡献
 
@@ -208,7 +232,7 @@ python source/build_web.py
 
 ### 站内勘误与反馈（普通读者）
 
-无需 GitHub 账号：打开任意人物、古籍或县邑详情 → 点击「纠错 / 存疑」→ 选择问题类型、填写说明 → 「一键复制反馈内容」→ 粘贴到公众号「术数西川斋」后台对话框或邮件正文发送。表单会自动生成如下结构化文本，省去截图与反复定位：
+无需 GitHub 账号：打开任意人物、古籍或县邑详情 → 点击「纠错 / 存疑」→ 选择问题类型、填写说明 → 「一键复制反馈内容」→ 粘贴到公众号「术数西川斋」后台对话框，或到 GitHub 仓库提交 Issue。表单会自动生成如下结构化文本，省去截图与反复定位：
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -221,19 +245,31 @@ python source/build_web.py
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://你的站点地址/
+页面：https://westernwaterfall.github.io/burenzhuan/
 ```
 
-站点为纯静态页面，不收集、不保存任何表单数据；复制与邮件草稿均在浏览器本地完成。开源协作者可在 GitHub 使用「勘误与建议」Issue 模板提交，便于公开讨论与版本留痕。
+站点为纯静态页面，不收集、不保存任何表单数据；复制与反馈均在浏览器本地完成。开源协作者可在 GitHub 使用「勘误与建议」Issue 模板提交，便于公开讨论与版本留痕。
 
-## 已知边界
+## 关键词 / Keywords
 
-- **覆盖范围**：按整理本原貌收录，不做超出底本的补写；未覆盖方志、民国中后期及近现代人物是已知空白，也是路线图重点。
-- **术数标签**：只保留卷末《中国历代卜人表》「擅长术数」栏原文（40 个原词）；正文与文内提及不另打标签、不归并归类，全文检索仍可匹配正文原句。
-- **古籍归并**：仍存在同书异名、避讳改字、丛书/篇卷层级未完全合并的情况（如《图书集成》与《艺术典》暂分列）。
-- **古今地名**：省份与部分县名附今地名别名，尚未做全量历史地理沿革考订；筛选按原书县名归类。
-- **人工复核**：整理本校对记录注明「机器逐页复核，人工逐页复核尚未完成」；欢迎以站内「纠错 / 存疑」、Issue 或 PR 补充校勘。
-- **孤立出处**：11 行出处未挂接到人物段落（多为县邑小序或总目性文字下的引书），完整保留在 `citations` 表，不强行归并。
+**中文**：中国历代卜人传、袁树珊、术数、卜筮、堪舆、风水、相术、命理、八字、紫微斗数、奇门遁甲、六壬、太乙、择日、占候、星命、方志、古籍数字化、人物数据库、历史地理、数字人文、民国学术、开源数据、静态网站、SQLite。
+
+**English**: Chinese divination, Chinese astrology, *Zhongguo Lidai Buren Zhuan*, Yuan Shushan, feng shui, geomancy, physiognomy, I Ching, Bazi, Zi Wei Dou Shu, Qimen Dunjia, Da Liu Ren, Chinese history, biographical database, prosopography, digital humanities, open data, SQLite, static site.
+
+## 联系西川斋
+
+本项目由 **术数西川斋** 整理与维护。欢迎交流古籍数字化、术数文献校勘、数据补录与转载合作。
+
+<p align="center">
+  <img src="docs/wechat-qr.jpg" alt="术数西川斋微信二维码" width="180">
+</p>
+
+<p align="center"><strong>微信：<code>westernwaterfall</code></strong><br>
+公众号：<strong>术数西川斋</strong> · GitHub：<a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+
+- 数据错漏、补录建议与功能问题：优先在 GitHub 提交 [Issue](https://github.com/westernwaterfall/burenzhuan/issues) 或 Pull Request；
+- 普通读者勘误：可使用站内「纠错 / 存疑」按钮，或通过微信 / 公众号留言；
+- 添加微信时请简单说明来意（如「卜人传数据交流」）。
 
 ## 致谢与许可
 
