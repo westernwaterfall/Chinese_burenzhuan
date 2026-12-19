@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import fitz
 from opencc import OpenCC
+from locality_overrides import LOCALITY_OVERRIDES, EXTRA_COUNTY_ALIASES
 
 BASE = Path(__file__).resolve().parents[1]
 MD_PATH = BASE / 'source' / '全书.md'
@@ -407,6 +408,25 @@ for r, pg in zip(table_records, table_pages):
     r['page_physical'] = pg
     r['page_printed'] = pg - PDF_OFFSET
 
+# 2b-bis. 非省县章节人物地域归位（卷首、列女、方外、补遗、附录）
+# 原书这些章节不以省县标题分卷；按 source/locality_overrides.py 逐条补全。
+for r in all_records:
+    if r.get('uid') in LOCALITY_OVERRIDES:
+        prov, county = LOCALITY_OVERRIDES[r['uid']]
+        r['province'] = prov
+        r['county'] = county
+    r['province'] = (r.get('province') or '').strip()
+    r['county'] = (r.get('county') or '').strip()
+
+# 同步补全这些人物所在篇章的省县字段（篇章索引不再出现空地域）
+_passage_loc = {}
+for r in all_records:
+    if r.get('passage_id') and r.get('province') and r['passage_id'] not in _passage_loc:
+        _passage_loc[r['passage_id']] = (r['province'], r['county'])
+for p in passages:
+    if p['id'] in _passage_loc and not p.get('province'):
+        p['province'], p['county'] = _passage_loc[p['id']]
+
 # 2c. location pages: use first record page near location, verify heading text
 loc_page_by_key = {}
 records_by_loc = defaultdict(list)
@@ -455,6 +475,24 @@ for r in table_records:
                    page_physical=pg, page_printed=pg - PDF_OFFSET, aliases=[])
         locations.append(loc)
         loc_keys.add(key)
+
+# 归位人物所在县若原书正文/卷末表均未立县目（如随县、北川县、江山县），补建地理条目
+for r in all_records:
+    if not (r.get('province') and r.get('county')):
+        continue
+    key = (r['province'], r['county'])
+    if key in loc_keys:
+        continue
+    pages = [x['page_physical'] for x in all_records
+             if (x.get('province'), x.get('county')) == key and x.get('page_physical')]
+    pg = min(pages) if pages else 1
+    nm = norm_ws(r['county'])
+    hit = next((q + 1 for q in range(max(0, pg - 4), min(len(pages_norm), pg)) if nm in pages_norm[q]), None)
+    pg = hit or pg
+    loc = dict(province=r['province'], name=r['county'], heading_line=0, intro='', category='辑录',
+               page_physical=pg, page_printed=pg - PDF_OFFSET, aliases=[])
+    locations.append(loc)
+    loc_keys.add(key)
 
 # ---------------------------------------------------------------------------
 # 3. Works / bibliography
@@ -665,6 +703,8 @@ COUNTY_ALIASES = {
     '清苑县': ['保定', '保定市'],
     '获鹿县': ['石家庄', '石家庄市'],
 }
+for _k, _v in EXTRA_COUNTY_ALIASES.items():
+    COUNTY_ALIASES.setdefault(_k, _v)
 PROVINCE_ALIASES = {
     '江苏省': ['江苏', '苏'], '浙江省': ['浙江', '浙'], '安徽省': ['安徽', '皖'],
     '江西省': ['江西', '赣'], '湖北省': ['湖北', '鄂'], '湖南省': ['湖南', '湘'],
@@ -795,6 +835,25 @@ for w in works:
     w['person_count'] = len(w['person_ids']) + len(w['table_person_ids'])
     w['person_ids'] = sorted(w['person_ids'])
     w['table_person_ids'] = sorted(w['table_person_ids'])
+
+# merge duplicate (province, name) headings (source has repeated county headings)
+_merged_locs = {}
+for loc in locations:
+    key = (loc['province'], loc['name'])
+    prev = _merged_locs.get(key)
+    if prev is None:
+        _merged_locs[key] = loc
+        continue
+    if len(loc.get('intro') or '') > len(prev.get('intro') or ''):
+        prev['intro'] = loc['intro']
+    for fld in ('page_physical', 'page_printed'):
+        if prev.get(fld) is None and loc.get(fld) is not None:
+            prev[fld] = loc[fld]
+        elif prev.get(fld) and loc.get(fld):
+            prev[fld] = min(prev[fld], loc[fld])
+    if not prev.get('category') and loc.get('category'):
+        prev['category'] = loc['category']
+locations = list(_merged_locs.values())
 
 # locations enrich
 loc_by_key = {}

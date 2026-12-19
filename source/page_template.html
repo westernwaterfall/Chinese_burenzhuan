@@ -696,9 +696,13 @@ function setQuery(q, opts){
 }
 
 /* ===== 人员卡片 ===== */
+function geoLabel(p, sep){
+  sep = sep || ' · ';
+  return p.province ? [p.province, p.county || '县未详'].join(sep) : '籍贯待考';
+}
 function personRow(p, q){
   const nameTrad = p.name_trad && p.name_trad !== p.name ? tradSpan(p.name_trad) : '';
-  const geo = [p.province, p.county].filter(Boolean).join(' · ');
+  const geo = geoLabel(p);
   const metaParts = [p.dynasty, geo].filter(Boolean);
   const rawTags = p.source_type === '卷末表' ? splitTags(p.specialty_raw) : [];
   const tags = rawTags.map(t => `<span class="tag">${esc(t)}</span>`).join('');
@@ -935,6 +939,8 @@ function renderRegion(){
   const prov = PROVINCES.find(x => x.name === state.province) || PROVINCES[0];
   if (!prov) return `<div class="empty">暂无地域数据</div>`;
   const provLocs = DATA.locations.filter(l => l.province === prov.name).slice().sort((a,b) => (b.total_count - a.total_count) || a.county.localeCompare(b.county, 'zh'));
+  const provUnplaced = DATA.persons.filter(p => p.province === prov.name && !p.county)
+    .slice().sort((a,b) => (a.source_type === b.source_type ? 0 : (a.source_type === '正文' ? -1 : 1)) || (a.page || 0) - (b.page || 0));
   let selected = null;
   if (state.county){
     selected = LOC_BY_KEY.get(prov.name + '|||' + state.county) || null;
@@ -988,6 +994,10 @@ function renderRegion(){
             <div class="county-alias">${l.aliases ? '今 ' + esc(l.aliases.split('、').slice(0,3).join('、')) : (l.category === '卷末表' ? '仅见卷末表' : '')}</div>
             <div class="county-count"><span>正文 <b>${l.bio_count}</b></span><span>表 <b>${l.table_count}</b></span><span>PDF <b>${l.page || '—'}</b></span></div>
           </button>`).join('')}</div>
+        ${provUnplaced.length ? `<div style="margin-top:18px">
+          <div class="mini-head">原文只标省名、未详县邑 <span class="muted small" style="font-weight:400">共 ${provUnplaced.length} 条</span></div>
+          <div class="card-list">${provUnplaced.map(p => personRow(p, '')).join('')}</div>
+        </div>` : ''}
         ${detail}
       </div>
     </div>`;
@@ -1157,7 +1167,7 @@ function openPerson(id, fromBack){
   state.modalStack.push({type:'person', id});
   const nameTrad = p.name_trad && p.name_trad !== p.name ? tradSpan(p.name_trad) : '';
   const srcCls = p.source_type === '正文' ? 'green' : (p.source_type === '正文提及' ? 'red' : 'gold');
-  const geoText = [p.province, p.county].filter(Boolean).join(' · ') || (p.category || '—');
+  const geoText = geoLabel(p);
   let html = `<div class="modal-kicker">人物条目 · ${esc(p.uid)}</div>
     <h2 class="modal-title">${esc(p.name)}${nameTrad}</h2>
     <div class="modal-badges">
@@ -1243,7 +1253,7 @@ function buildFeedbackTarget(kind, extra){
   if (kind === 'person'){
     const p = PERSON_BY_ID.get(Number(extra.id));
     if (!p) return null;
-    const geo = [p.province, p.county].filter(Boolean).join('·');
+    const geo = geoLabel(p, '·');
     const cite = (p.citations || []).map(c => c.raw).filter(Boolean).join('；') || p.citation_text || '';
     const excerpt = (p.bio || [p.official, p.specialty_raw].filter(Boolean).join(' / ') || '').replace(/\s+/g, ' ').slice(0, 240);
     return {
