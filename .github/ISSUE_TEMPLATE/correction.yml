@@ -1,0 +1,60 @@
+name: 勘误 / 存疑反馈
+description: 报告错字、异文、漏收人物、地域归属、出处、术数标签或页码问题
+title: "[勘误] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与《中国历代卜人传》开源数据库校订。网页端任意条目详情内有「纠错 / 存疑」，可一键复制同格式的结构化反馈文本，直接粘贴到下方。
+  - type: input
+    id: record
+    attributes:
+      label: 条目与位置
+      description: 人物 UID / 姓名 / 县名 / 书名 / PDF 物理页或书页
+      placeholder: "例：B2635 张世宝（字星元）· 卷三十九 方外 · PDF 第 1417 页 / 书页 1369"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型
+      options:
+        - 错字 / 标点
+        - 内容存疑
+        - 漏收人物
+        - 地域 / 朝代
+        - 出处 / 书名
+        - 术数标签
+        - 检索 / 字号
+        - 页码
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题说明
+      description: 哪里错、哪里存疑、依据是什么；可直接引用原文或整理本页码
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 原文依据
+      description: 原书引文、底本版本、书影页或可核查来源
+    validations:
+      required: false
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议修改（可选）
+      description: 保留张世宝主条目、增加「张星元」检索别名；或具体替换文字
+    validations:
+      required: false
+  - type: input
+    id: page_url
+    attributes:
+      label: 页面链接（可选）
+      description: 若从网页复制反馈，可直接粘贴自动生成的页面地址
+    validations:
+      required: false

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# 本地环境与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.log
+
+# 公开仓库不含原书 PDF 与全文源稿
+/book/
+/source/全书.md
+
+# 本地预览与临时输出
+.preview/
+_preview/

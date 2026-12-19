@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this database, toolkit, or derived research, please cite it as below."
+title: "中国历代卜人传 · 开源数据库"
+abstract: "袁树珊《中国历代卜人传》的结构化开源数据库与离线检索站，包含人物、地域、原文术数标签、征引古籍与整理本 PDF 页码映射。整理底本为术数西川斋校对简体横排整理本（2026-12-18，PDF 1,487 页）。"
+type: dataset
+authors:
+  - name: "术数西川斋"
+version: "2026-12-19"
+date-released: "2026-12-19"
+license: "CC-BY-4.0"
+keywords:
+  - 中国历代卜人传
+  - 术数
+  - 古籍数字化
+  - 人物数据库
+  - 历史地理
+  - 开源数据
