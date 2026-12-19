@@ -135,7 +135,8 @@ LIMIT 20;
 ├── docs/
 │   ├── cover.png                # README 대표 이미지
 │   ├── screenshot.png           # 검색 사이트 첫 화면
-│   └── wechat-qr.jpg            # 서천재 위챗 QR 코드
+│   ├── wechat-qr.jpg            # 서천재 위챗 QR 코드
+│   └── afdian-qr.jpg            # Afdian / 爱发电 QR
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # 교정·의문 피드백 Issue 템플릿
@@ -232,7 +233,7 @@ Issue와 Pull Request를 환영한다. 특히 네 분야:
 
 ### 사이트 내 교정 피드백(일반 독자)
 
-GitHub 계정 불필요: 인물·고적·지역 상세 열기 → ‘糾错 / 存疑’ 클릭 → 문제 유형과 설명 입력 → ‘一键复制反馈内容’(피드백 복사) → 위챗 공식계정 ‘术数西川斋’에 붙여 넣거나 GitHub Issue 생성. 양식은 아래 같은 구조화 텍스트를 생성한다:
+GitHub 계정 불필요: 인물·고적·지역 상세 열기 → ‘糾错 / 存疑’ 클릭 → 문제 유형과 설명 입력 → ‘一键复制反馈内容’(피드백 복사) → [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com)로 보내는 메일 본문에 붙여 넣거나, 위챗 공식계정 ‘术数西川斋’에 붙여 넣거나, GitHub Issue를 생성. **교정 피드백은 이메일로 보내는 것을 권장한다.** 양식은 아래 같은 구조화 텍스트를 생성한다:
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -256,26 +257,46 @@ GitHub 계정 불필요: 인물·고적·지역 상세 열기 → ‘糾错 / �
 
 **English**: Chinese divination, Chinese astrology, *Zhongguo Lidai Buren Zhuan*, Yuan Shushan, feng shui, geomancy, physiognomy, I Ching, Bazi, Zi Wei Dou Shu, Qimen Dunjia, Da Liu Ren, Chinese history, biographical database, prosopography, digital humanities, open data, SQLite, static site.
 
-## 문의
+## 문의 / 교정 피드백 및 후원
 
-이 프로젝트는 **술수서천재(术数西川斋)**가 정리·유지한다. 데이터·교정·재배포·협력 문의를 환영한다.
+이 프로젝트는 **술수서천재(术数西川斋)**가 정리·유지한다. 데이터·교정·재배포·협력 문의를 환영하며, 특히 여러 성·현의 지방지 데이터 보완을 환영한다.
+
+### 교정 피드백 (이메일 권장)
+
+교정·오류·보충 제안은 **가능하면 이메일 [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com)으로** 보내 주세요. 항목 UID 또는 성명, 쪽수, 원문 근거, 수정안을 함께 적어 주세요. 사이트 내 ‘糾错 / 存疑’ 버튼으로 구조화 텍스트를 만들어 메일 본문에 그대로 붙여 넣을 수 있다.
+
+다른 연락처:
+
+- **위챗 공식계정**: `术数西川斋` (팔로우 후 메시지로 문의)
+- **GitHub Issues**: [Issue 작성](https://github.com/westernwaterfall/burenzhuan/issues) (공개 논의와 변경 이력에 적합)
+- **위챗**: `westernwaterfall` (추가 시 ‘卜人传 데이터’ 등 간단한 용건을 적어 주세요)
 
 <p align="center">
   <img src="docs/wechat-qr.jpg" alt="술수서천재 위챗 QR 코드" width="180">
 </p>
 
-<p align="center"><strong>위챗: <code>westernwaterfall</code></strong><br>
-공식계정: <strong>术数西川斋</strong> · GitHub: <a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+**지방지 데이터 환영**: 여러 성·현의 지방지에 수록된 인물 단서와 출처를 특히 환영한다. 신뢰할 수 있는 단서를 제공해 확인 후 수록된 분은 **반드시 ‘감사 명단’에 성명을 올린다**(익명을 원하면 적어 주세요).
 
-- 데이터 오류·보충·기능 요청: 먼저 GitHub [Issue](https://github.com/westernwaterfall/burenzhuan/issues) 또는 Pull Request;
-- 일반 독자: 사이트 내 ‘糾错 / 存疑’ 또는 위챗으로 연락;
-- 위챗 추가 시 ‘卜人传 데이터’ 등 간단한 용건을 적어 주면 좋다.
+### 프로젝트 후원 (아이파뎬 / 爱发电)
+
+이 프로젝트가 도움이 되었다면 ‘아이파뎬(爱发电)’을 통한 후원을 환영한다. 후원금은 서버 유지비와 일상 운영에 사용된다. 모든 후원에 감사한다.
+
+<p align="center">
+  <img src="docs/afdian-qr.jpg" alt="아이파뎬: 서천재" width="220">
+</p>
 
 ## 감사와 라이선스
 
+### 감사 명단
+
+> 지속 업데이트; 신뢰할 수 있는 단서를 제공해 확인·수록된 분은 본 명단에 올린다.
+
+| 감사 대상 | 기여 |
+|---|---|
+| 凨镝 | 선명한 판본 도서를 제공해 쪽별 판독과 검증이 가능하도록 함 |
+
 - **저본**: 위안수산 『중국역대복인전』.
 - **정리본**: 술수서천재 교정 간체자 횡서 정리본(2026-12-18).
-- **凨镝 님께 특별히 감사**: 선명한 판본 도서를 제공해 주어 쪽별 판독과 검증이 가능했다.
 - **데이터와 문서**(`data/`, `docs/`, `README.md` 등): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
 - **빌드 스크립트와 웹 템플릿**(`source/`): [MIT License](LICENSE);
 - **원서 본문과 정리본 PDF**: 공개 저장소에 포함되지 않는다. 원서·저본의 권리 상태는 이용자가 직접 확인하고 적용 법령을 준수해야 한다. 전재·재배포·파생 데이터셋 작성 시 출처, 교정자 서명(术数西川斋校对), 버전 날짜, 선명본 제공자 감사를 보존한다.

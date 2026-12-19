@@ -135,7 +135,8 @@ LIMIT 20;
 ├── docs/
 │   ├── cover.png                # README ヒーロー画像
 │   ├── screenshot.png           # 検索サイトのスクリーンショット
-│   └── wechat-qr.jpg            # 西川斎の WeChat 二次元コード
+│   ├── wechat-qr.jpg            # 西川斎の WeChat 二次元コード
+│   └── afdian-qr.jpg            # Afdian / 爱发电 QR
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # 訂正・疑問フィードバック用 Issue テンプレート
@@ -232,7 +233,7 @@ Issue や Pull Request を歓迎する。特に次の 4 分野：
 
 ### サイト内の訂正フィードバック（一般読者向け）
 
-GitHub アカウント不要：人物・典籍・地域の詳細を開く →「糾错 / 存疑」（訂正・疑問）をクリック → 問題種別と説明を入力 →「一键复制反馈内容」（フィードバックをコピー）→ WeChat 公式アカウント「术数西川斋」に貼り付け、または GitHub Issue を作成。フォームは次のような構造化テキストを生成する：
+GitHub アカウント不要：人物・典籍・地域の詳細を開く →「糾错 / 存疑」（訂正・疑問）をクリック → 問題種別と説明を入力 →「一键复制反馈内容」（フィードバックをコピー）→ [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com) へのメール本文に貼り付け、または WeChat 公式アカウント「术数西川斋」に貼り付け、GitHub Issue を作成。**校訂フィードバックはメールでの送付を推奨します。** フォームは次のような構造化テキストを生成する：
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -256,26 +257,46 @@ GitHub アカウント不要：人物・典籍・地域の詳細を開く →「
 
 **English**: Chinese divination, Chinese astrology, *Zhongguo Lidai Buren Zhuan*, Yuan Shushan, feng shui, geomancy, physiognomy, I Ching, Bazi, Zi Wei Dou Shu, Qimen Dunjia, Da Liu Ren, Chinese history, biographical database, prosopography, digital humanities, open data, SQLite, static site.
 
-## お問い合わせ
+## お問い合わせ / 校訂フィードバックと支援
 
-本プロジェクトは **術数西川斎（术数西川斋）** が整理・維持している。データ、校訂、転載・連携のご相談を歓迎する。
+本プロジェクトは **術数西川斎（术数西川斋）** が整理・維持している。データ、校訂、転載・連携のご相談を歓迎する。とくに各省・県の地方志データの追補を歓迎する。
+
+### 校訂フィードバック（メール推奨）
+
+校訂・誤り・追補のご連絡は、**できるだけメールで [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com) まで**お送りください。記録 UID または氏名、ページ、原文の根拠、修正案を添えてください。サイト内の「糾错 / 存疑」ボタンで構造化テキストを生成し、そのままメール本文に貼り付けられます。
+
+その他の連絡先：
+
+- **WeChat 公式アカウント**：`术数西川斋`（フォロー後にメッセージを送れます）
+- **GitHub Issues**：[Issue を投稿](https://github.com/westernwaterfall/burenzhuan/issues)（公開議論と変更履歴に適しています）
+- **WeChat**：`westernwaterfall`（追加時は「卜人传データについて」など用件を一言添えてください）
 
 <p align="center">
   <img src="docs/wechat-qr.jpg" alt="術数西川斎 WeChat 二次元コード" width="180">
 </p>
 
-<p align="center"><strong>WeChat：<code>westernwaterfall</code></strong><br>
-公式アカウント：<strong>术数西川斋</strong> · GitHub：<a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+**地方志データを募集**：各省・県の地方志に載る人物の手がかりや出典をとくに歓迎します。信頼できる手がかりを提供し、内容が確認・収録された方には、**必ず「感謝リスト」に氏名を追加**します（匿名希望の場合はその旨をお書きください）。
 
-- データの誤り・追加・機能要望：まず GitHub の [Issue](https://github.com/westernwaterfall/burenzhuan/issues) または Pull Request へ；
-- 一般読者：サイト内の「糾错 / 存疑」、または WeChat からご連絡ください；
-- WeChat 追加時は「卜人传データについて」など用件を一言添えてください。
+### プロジェクトを支援（Afdian / 愛発電）
+
+本プロジェクトがお役に立ったら、「愛発電（Afdian）」からのご支援を歓迎します。支援はサーバー維持費と日々の運営に充てられます。あらゆるご支援に感謝します。
+
+<p align="center">
+  <img src="docs/afdian-qr.jpg" alt="愛発電：西川斎" width="220">
+</p>
 
 ## 謝辞とライセンス
 
+### 感謝リスト
+
+> 随時更新。信頼できる手がかりを提供し、確認・収録された方は本リストに記載します。
+
+| 謝辞対象 | 貢献 |
+|---|---|
+| 凨镝 | 鮮明な版本の図書を提供し、逐頁の判読と検証を可能にした |
+
 - **底本**：袁樹珊『中国歴代卜人伝』。
 - **整理本**：術数西川斎校訂の簡体字横組整理本（2026-12-18）。
-- **凨镝氏に深謝**：鮮明な版本の図書を提供いただき、逐頁の判読と検証が可能になった。
 - **データと文書**（`data/`、`docs/`、`README.md` など）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；
 - **ビルドスクリプトとウェブテンプレート**（`source/`）：[MIT License](LICENSE)；
 - **原書本文と整理本 PDF**：公開リポジトリには含まれない。原書・底本に関する権利状態は利用者自身で確認し、適用法令を守ること。転載・再配布・派生データセットの作成時は、出典・校訂者署名（术数西川斋校对）・バージョン日付・鮮明版提供者への謝辞を保持すること。

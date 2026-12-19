@@ -537,8 +537,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 const DATA = __WEB_DATA__;
 const META = DATA.meta;
 const STATS = META.stats;
-/* 公开反馈配置：email 留空时不显示邮件按钮，反馈通过公众号或 GitHub Issues 提交。 */
-const FEEDBACK = { email: '', wechat: '术数西川斋' };
+/* 公开反馈配置：校对反馈优先邮件；同时保留公众号与 GitHub Issues。 */
+const FEEDBACK = { email: 'westernwaterfall@gmail.com', wechat: '术数西川斋' };
 
 /* ===== 基础工具 ===== */
 const T2S = DATA.t2s || {};
@@ -1137,8 +1137,8 @@ function renderAbout(){
       </div>
       <div class="about-card full">
         <h2>勘误与众创</h2>
-        <p>发现错字、漏收人物、地域归属、出处或页码问题：打开任意人物、古籍或县邑详情，点击「纠错 / 存疑」，表单会自动带上条目编号、原文摘录、页码与页面链接；一键复制后，粘贴到公众号「术数西川斋」后台或邮件正文即可。</p>
-        <p>开源协作者可按 README 的勘误模板提交 GitHub Issue / PR；数据层支持逐条修订，不必整库重做。</p>
+        <p>发现错字、漏收人物、地域归属、出处或页码问题：打开任意人物、古籍或县邑详情，点击「纠错 / 存疑」，表单会自动带上条目编号、原文摘录、页码与页面链接。校对反馈最好通过邮件发送至 <strong>westernwaterfall@gmail.com</strong>：一键复制后点「复制并打开邮件」即可；也可粘贴到公众号「术数西川斋」后台，或提交 GitHub Issue。</p>
+        <p>开源协作者可按 README 的勘误模板提交 GitHub Issue / PR；数据层支持逐条修订，不必整库重做。欢迎补充不同省县的地方志数据。</p>
         <div class="fb-actions"><button class="btn primary" data-act="feedback-general">打开反馈表单</button></div>
       </div>
     </div>`;
@@ -1364,12 +1364,11 @@ function openFeedback(kind, extra){
     </div>
     <div class="fb-actions">
       <button class="btn primary" data-act="fb-copy" type="button">一键复制反馈内容</button>
-      ${FEEDBACK.email
-        ? `<button class="btn" data-act="fb-mail" type="button">复制并打开邮件</button>`
-        : `<a class="btn" href="https://github.com/westernwaterfall/burenzhuan/issues/new?template=correction.yml" target="_blank" rel="noopener">去 GitHub 提交勘误</a>`}
+      ${FEEDBACK.email ? `<button class="btn" data-act="fb-mail" type="button">复制并打开邮件</button>` : ''}
+      <a class="btn" href="https://github.com/westernwaterfall/burenzhuan/issues/new?template=correction.yml" target="_blank" rel="noopener">去 GitHub 提交勘误</a>
       ${state.modalStack.length > 1 ? `<button class="btn ghost" data-act="modal-back">← 返回上一条</button>` : ''}
     </div>
-    <div class="fb-hint">复制后直接粘贴到公众号「${esc(FEEDBACK.wechat)}」后台对话框，或点「去 GitHub 提交勘误」；也可以把复制的文本粘贴到邮件正文发送给整理者。反馈只包含当前条目与你填写的内容，不需要登录、不会写入网页。</div>`;
+    <div class="fb-hint">校对反馈最好通过邮件发送：点「复制并打开邮件」即可发给整理者；也可粘贴到公众号「${esc(FEEDBACK.wechat)}」后台对话框，或点「去 GitHub 提交勘误」。反馈只包含当前条目与你填写的内容，不需要登录、不会写入网页。</div>`;
   openModal();
   modalEl.scrollTop = 0;
 }
@@ -1404,7 +1403,7 @@ async function copyFeedback(openMail){
     try { ok = document.execCommand('copy'); } catch (e2) {}
     ta.remove();
   }
-  showToast(ok ? '已复制反馈内容，可粘贴到公众号后台或邮件' : '自动复制失败，请手动选择预览文本复制');
+  showToast(ok ? '已复制反馈内容，可粘贴到邮件或公众号后台' : '自动复制失败，请手动选择预览文本复制');
   if (openMail){
     const subject = encodeURIComponent('《中国历代卜人传》勘误 / 存疑反馈');
     const body = encodeURIComponent(text);

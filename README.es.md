@@ -135,7 +135,8 @@ Definiciones de campos, enumeraciones y convenciones estadísticas: [`data/数�
 ├── docs/
 │   ├── cover.png                # Cabecera del README
 │   ├── screenshot.png           # Captura del buscador
-│   └── wechat-qr.jpg            # Código QR de WeChat del autor
+│   ├── wechat-qr.jpg            # Código QR de WeChat del autor
+│   └── afdian-qr.jpg            # Afdian / 爱发电 QR
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # Plantilla de Issue de corrección / duda
@@ -232,7 +233,7 @@ Lee primero [`CONTRIBUTING.md`](CONTRIBUTING.md) (chino). No edites directamente
 
 ### Correcciones desde el sitio (lectores)
 
-No hace falta cuenta de GitHub: abre una ficha de persona, obra o localidad → pulsa «纠错 / 存疑» → elige el tipo de problema y añade una nota → «一键复制反馈内容» (copiar respuesta) → pega en la cuenta de WeChat «术数西川斋» o abre un Issue de GitHub. El formulario genera un texto estructurado como este:
+No hace falta cuenta de GitHub: abre una ficha de persona, obra o localidad → pulsa «纠错 / 存疑» → elige el tipo de problema y añade una nota → «一键复制反馈内容» (copiar respuesta) → pega el texto en un correo a [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com), en la cuenta de WeChat «术数西川斋» o abre un Issue de GitHub. **El correo electrónico es el canal preferido para los comentarios de revisión.** El formulario genera un texto estructurado como este:
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -256,26 +257,46 @@ El sitio es completamente estático y no recopila ni guarda datos de formularios
 
 **English**: Chinese divination, Chinese astrology, *Zhongguo Lidai Buren Zhuan*, Yuan Shushan, feng shui, geomancy, physiognomy, I Ching, Bazi, Zi Wei Dou Shu, Qimen Dunjia, Da Liu Ren, Chinese history, biographical database, prosopography, digital humanities, open data, SQLite, static site.
 
-## Contacto
+## Contacto / Comentarios de revisión y apoyo
 
-Proyecto compilado y mantenido por **术数西川斋** (Shushu Xichuanzhai). Son bienvenidas las consultas sobre datos, revisión o reutilización.
+Proyecto compilado y mantenido por **术数西川斋** (Shushu Xichuanzhai). Son bienvenidas las consultas sobre datos, revisión o reutilización, y en especial los datos de gacetas locales de distintas provincias y condados.
+
+### Comentarios de revisión (correo preferido)
+
+Para correcciones, errores o añadidos, **envía preferentemente un correo a [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com)**. Incluye el UID o nombre del registro, la página, la fuente original y el cambio propuesto. El botón «纠错 / 存疑» del sitio genera un texto estructurado que puedes pegar directamente en el correo.
+
+Otros canales:
+
+- **Cuenta oficial de WeChat**: `术数西川斋` (deja un mensaje tras seguirla)
+- **GitHub Issues**: [abrir un Issue](https://github.com/westernwaterfall/burenzhuan/issues) (para discusión pública e historial de versiones)
+- **WeChat**: `westernwaterfall` (indica brevemente el motivo, p. ej. «datos de Burenzhuan»)
 
 <p align="center">
   <img src="docs/wechat-qr.jpg" alt="Código QR de WeChat de Shushu Xichuanzhai" width="180">
 </p>
 
-<p align="center"><strong>WeChat: <code>westernwaterfall</code></strong><br>
-Cuenta oficial de WeChat: <strong>术数西川斋</strong> · GitHub: <a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+**Se buscan datos de gacetas locales**: son muy bienvenidas las pistas y citas de gacetas locales de cualquier provincia o condado. Quien aporte pistas fiables que sean verificadas e incorporadas **será añadido por su nombre a la lista de agradecimientos** (indica si prefieres el anonimato).
 
-- Errores, añadidos o funciones: abre primero un [Issue de GitHub](https://github.com/westernwaterfall/burenzhuan/issues) o un Pull Request;
-- Lectores: usa el botón «纠错 / 存疑» del sitio o escribe por WeChat;
-- Al añadir WeChat, indica brevemente el motivo (p. ej. «datos de Burenzhuan»).
+### Apoyar el proyecto (Afdian)
+
+Si este proyecto te resulta útil, puedes apoyarlo mediante Afdian (爱发电). Las donaciones se destinan al mantenimiento del servidor y al trabajo cotidiano del proyecto. Gracias por cada apoyo.
+
+<p align="center">
+  <img src="docs/afdian-qr.jpg" alt="Afdian: Xichuanzhai" width="220">
+</p>
 
 ## Agradecimientos y licencia
 
+### Lista de agradecimientos
+
+> Actualización continua; las pistas fiables verificadas e incorporadas se añadirán aquí.
+
+| Colaborador | Contribución |
+|---|---|
+| 凨镝 | Facilitó un ejemplar claro del libro, haciendo posible la verificación página a página |
+
 - **Texto fuente**: *Zhongguo Lidai Buren Zhuan* de Yuan Shushan (袁树珊).
 - **Edición revisada**: edición en chino simplificado, composición horizontal, por 术数西川斋 (2026-12-18).
-- **Agradecimiento especial a 凨镝** por facilitar un ejemplar claro del libro, que hizo posible la verificación página a página.
 - **Datos y documentación** (`data/`, `docs/`, `README.md`, etc.): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
 - **Scripts y plantilla web** (`source/`): [MIT License](LICENSE);
 - **Texto original y PDF revisado**: no se distribuyen en este repositorio público. El usuario debe comprobar los derechos aplicables y cumplir la legislación vigente. Al reutilizar o publicar datos derivados, conserva la fuente, el crédito del editor (术数西川斋校对), la fecha de versión y el agradecimiento al proveedor del ejemplar claro.

@@ -135,7 +135,8 @@ LIMIT 20;
 ├── docs/
 │   ├── cover.png                # README 头图
 │   ├── screenshot.png           # 检索站首页截图
-│   └── wechat-qr.jpg            # 西川斋微信二维码
+│   ├── wechat-qr.jpg            # 西川斋微信二维码
+│   └── afdian-qr.jpg            # Afdian / 爱发电 QR
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # 勘误 / 存疑反馈 Issue 模板
@@ -232,7 +233,7 @@ python source/build_web.py
 
 ### 站内勘误与反馈（普通读者）
 
-无需 GitHub 账号：打开任意人物、古籍或县邑详情 → 点击「纠错 / 存疑」→ 选择问题类型、填写说明 → 「一键复制反馈内容」→ 粘贴到公众号「术数西川斋」后台对话框，或到 GitHub 仓库提交 Issue。表单会自动生成如下结构化文本，省去截图与反复定位：
+无需 GitHub 账号：打开任意人物、古籍或县邑详情 → 点击「纠错 / 存疑」→ 选择问题类型、填写说明 → 「一键复制反馈内容」→ 粘贴到邮件正文发送至 [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com)，或粘贴到公众号「术数西川斋」后台对话框，也可到 GitHub 仓库提交 Issue。**校对反馈最好通过邮件发送。** 表单会自动生成如下结构化文本，省去截图与反复定位：
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -256,26 +257,48 @@ python source/build_web.py
 
 **English**: Chinese divination, Chinese astrology, *Zhongguo Lidai Buren Zhuan*, Yuan Shushan, feng shui, geomancy, physiognomy, I Ching, Bazi, Zi Wei Dou Shu, Qimen Dunjia, Da Liu Ren, Chinese history, biographical database, prosopography, digital humanities, open data, SQLite, static site.
 
-## 联系西川斋
+<a id="联系西川斋"></a>
 
-本项目由 **术数西川斋** 整理与维护。欢迎交流古籍数字化、术数文献校勘、数据补录与转载合作。
+## 联系西川斋 / 校对反馈与支持
+
+本项目由 **术数西川斋** 整理与维护。欢迎交流古籍数字化、术数文献校勘、数据补录与转载合作，也特别欢迎补充不同省、县的地方志数据。
+
+### 校对反馈（推荐邮件）
+
+校对、错漏、补录建议**最好通过邮件发送**：[westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com)。邮件中请尽量写明条目 UID 或姓名、页码、原文依据与建议；站内「纠错 / 存疑」按钮可一键生成结构化文本，直接粘贴到邮件正文即可。
+
+其他联系方式：
+
+- **微信公众号**：`术数西川斋`（关注后在后台留言）
+- **GitHub Issues**：[提交 Issue](https://github.com/westernwaterfall/burenzhuan/issues)（适合公开讨论与版本留痕）
+- **微信**：`westernwaterfall`（添加时请简单说明来意，如「卜人传数据交流」）
 
 <p align="center">
   <img src="docs/wechat-qr.jpg" alt="术数西川斋微信二维码" width="180">
 </p>
 
-<p align="center"><strong>微信：<code>westernwaterfall</code></strong><br>
-公众号：<strong>术数西川斋</strong> · GitHub：<a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+**欢迎补充地方志数据**：尤其欢迎不同省、县的地方志人物线索与出处。凡是提供可靠线索并经核实录入的，**一定会在「感谢名单」中增加姓名**（如希望匿名请注明）。
 
-- 数据错漏、补录建议与功能问题：优先在 GitHub 提交 [Issue](https://github.com/westernwaterfall/burenzhuan/issues) 或 Pull Request；
-- 普通读者勘误：可使用站内「纠错 / 存疑」按钮，或通过微信 / 公众号留言；
-- 添加微信时请简单说明来意（如「卜人传数据交流」）。
+### 支持项目（爱发电）
+
+如果这个项目对你有帮助，欢迎通过「爱发电」打赏支持，用于服务器维护与日常工作。感谢每一份支持。
+
+<p align="center">
+  <img src="docs/afdian-qr.jpg" alt="爱发电：西川斋" width="220">
+</p>
 
 ## 致谢与许可
 
+### 感谢名单
+
+> 持续更新；提供可靠线索并经核实录入者，将列入本名单。
+
+| 致谢对象 | 贡献 |
+|---|---|
+| 凨镝 | 提供清晰版本图书，使逐页辨识与复核得以完成 |
+
 - **底本**：袁树珊《中国历代卜人传》。
 - **整理本**：术数西川斋校对简体横排整理本（2026-12-18）。
-- **特别感谢凨镝提供清晰版本图书**，使逐页辨识与复核得以完成。
 - **数据与文档**（`data/`、`docs/`、`README.md` 等）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；
 - **构建脚本与网页模板**（`source/`）：[MIT License](LICENSE)；
 - **原书文本与整理本 PDF**：不随公开仓库分发；原书及底本可能存在的权利状态请使用者自行核查并遵守适用法律。转载、再发布或衍生数据集时，请保留出处、整理者署名（术数西川斋校对）、版本日期与清晰版本提供者致谢。

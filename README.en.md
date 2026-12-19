@@ -135,7 +135,8 @@ Field definitions, enumerations, and statistical conventions are in [`data/数�
 ├── docs/
 │   ├── cover.png                # README hero
 │   ├── screenshot.png           # Search homepage screenshot
-│   └── wechat-qr.jpg            # Author's WeChat QR code
+│   ├── wechat-qr.jpg            # Author's WeChat QR code
+│   └── afdian-qr.jpg            # Afdian / 爱发电 QR
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── correction.yml       # Correction / query issue template
@@ -232,7 +233,7 @@ Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) (Chinese) first. Do not hand-ed
 
 ### In-Site Corrections (General Readers)
 
-No GitHub account is required: open any person, work, or locality → click “纠错 / 存疑” (Correction / Query) → choose an issue type and add notes → click “一键复制反馈内容” (Copy feedback) → paste it into the WeChat official account “术数西川斋” or open a GitHub Issue. The form generates a structured report like this:
+No GitHub account is required: open any person, work, or locality → click “纠错 / 存疑” (Correction / Query) → choose an issue type and add notes → click “一键复制反馈内容” (Copy feedback) → paste it into an email to [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com), or into the WeChat official account “术数西川斋”, or open a GitHub Issue. **Email is the preferred channel for proofreading feedback.** The form generates a structured report like this:
 
 ```text
 【《中国历代卜人传》勘误 / 存疑反馈】
@@ -256,26 +257,46 @@ The site is fully static and collects no form data; copying happens in the brows
 
 **中文**: 中国历代卜人传、袁树珊、术数、卜筮、堪舆、风水、相术、命理、八字、紫微斗数、奇门遁甲、六壬、太乙、择日、占候、星命、方志、古籍数字化、人物数据库、历史地理、数字人文、民国学术、开源数据、静态网站、SQLite。
 
-## Contact
+## Contact / Proofreading Feedback & Support
 
-This project is compiled and maintained by **术数西川斋** (Shushu Xichuanzhai). Questions about the data, collaboration, or reuse are welcome.
+This project is compiled and maintained by **术数西川斋** (Shushu Xichuanzhai). Questions about the data, proofreading, collaboration, or reuse are welcome — and contributions of local gazetteer data from different provinces and counties are especially welcome.
+
+### Proofreading Feedback (Email Preferred)
+
+For proofreading notes, errors, or additions, **please email [westernwaterfall@gmail.com](mailto:westernwaterfall@gmail.com) if possible**. Include the record UID or name, page number, source evidence, and suggested change. The in-site “Correction / Query” button generates a structured report you can paste directly into your email.
+
+Other channels:
+
+- **WeChat Official Account**: `术数西川斋` (leave a message after following)
+- **GitHub Issues**: [open an issue](https://github.com/westernwaterfall/burenzhuan/issues) (best for public discussion and version history)
+- **WeChat**: `westernwaterfall` (please add a brief note, e.g. “Burenzhuan data”)
 
 <p align="center">
   <img src="docs/wechat-qr.jpg" alt="Shushu Xichuanzhai WeChat QR code" width="180">
 </p>
 
-<p align="center"><strong>WeChat: <code>westernwaterfall</code></strong><br>
-WeChat Official Account: <strong>术数西川斋</strong> · GitHub: <a href="https://github.com/westernwaterfall">@westernwaterfall</a></p>
+**Local gazetteer data welcome**: figures, clues, and citations from local gazetteers of any province or county are warmly welcomed. Anyone who provides reliable leads that are verified and entered **will be added by name to the Acknowledgements list** (please say if you prefer to remain anonymous).
 
-- Data errors, additions, and feature requests: please open a [GitHub Issue](https://github.com/westernwaterfall/burenzhuan/issues) or Pull Request first;
-- General readers: use the in-site “Correction / Query” button, or leave a message via WeChat;
-- When adding WeChat, a brief note (e.g. “Burenzhuan data”) is appreciated.
+### Support the Project (Afdian)
+
+If this project helps your work, you are welcome to support it through Afdian (爱发电). Donations go toward server maintenance and day-to-day work on the project. Thank you for every bit of support.
+
+<p align="center">
+  <img src="docs/afdian-qr.jpg" alt="Afdian: Xichuanzhai" width="220">
+</p>
 
 ## Acknowledgements and License
 
+### Acknowledgements List
+
+> Continuously updated; reliable leads that are verified and entered will be listed here.
+
+| Contributor | Contribution |
+|---|---|
+| 凨镝 | Provided a clear copy of the book, enabling page-by-page verification |
+
 - **Source text**: *Zhongguo Lidai Buren Zhuan* by Yuan Shushan (袁树珊).
 - **Proofread edition**: simplified-Chinese, horizontal-typeset edition by 术数西川斋 (2026-12-18).
-- **Special thanks to 凨镝** for providing a clear copy of the book, enabling page-by-page verification.
 - **Data and documentation** (`data/`, `docs/`, `README.md`, etc.): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Build scripts and web template** (`source/`): [MIT License](LICENSE).
 - **Original text and proofread PDF**: not distributed in this public repository. Users are responsible for checking and observing any applicable rights. When reusing or republishing, please retain the source attribution, editor credit (术数西川斋校对), version date, and acknowledgement of the clear-copy provider.
