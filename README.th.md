@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>ค้นหาออนไลน์</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>ค้นหาออนไลน์</strong></a> ·
   <a href="data/"><strong>ดาวน์โหลดข้อมูล</strong></a> ·
   <a href="data/数据字典.md"><strong>พจนานุกรมข้อมูล</strong></a> (จีน) ·
   <a href="CONTRIBUTING.md"><strong>ร่วมพัฒนา</strong></a> (จีน) ·
@@ -58,7 +58,7 @@
 ## ภาพตัวอย่างหน้าจอ
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="หน้าแรกของเว็บค้นหา" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ python source/build_web.py
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 เว็บเป็นสถิตทั้งหมด ไม่เก็บหรือบันทึกข้อมูลแบบฟอร์ม การคัดลอกทำในเบราว์เซอร์ ผู้ร่วมพัฒนาโอเพนซอร์สใช้เทมเพลต Issue GitHub «勘误与建议» ได้
@@ -268,7 +268,7 @@ python source/build_web.py
 ช่องทางอื่น:
 
 - **บัญชีทางการ WeChat**: `术数西川斋` (ฝากข้อความหลังติดตาม)
-- **GitHub Issues**: [เปิด Issue](https://github.com/westernwaterfall/burenzhuan/issues) (เหมาะสำหรับการอภิปรายสาธารณะและบันทึกเวอร์ชัน)
+- **GitHub Issues**: [เปิด Issue](https://github.com/westernwaterfall/Chinese_burenzhuan/issues) (เหมาะสำหรับการอภิปรายสาธารณะและบันทึกเวอร์ชัน)
 - **WeChat**: `westernwaterfall` (กรุณาระบุวัตถุประสงค์สั้น ๆ เช่น «ข้อมูล Burenzhuan»)
 
 <p align="center">

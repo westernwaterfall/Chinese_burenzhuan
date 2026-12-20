@@ -1599,7 +1599,7 @@ function openFeedback(kind, extra){
     <div class="fb-actions">
       <button class="btn primary" data-act="fb-copy" type="button">一键复制反馈内容</button>
       ${FEEDBACK.email ? `<button class="btn" data-act="fb-mail" type="button">复制并打开邮件</button>` : ''}
-      <a class="btn" href="https://github.com/westernwaterfall/burenzhuan/issues/new?template=correction.yml" target="_blank" rel="noopener">去 GitHub 提交勘误</a>
+      <a class="btn" href="https://github.com/westernwaterfall/Chinese_burenzhuan/issues/new?template=correction.yml" target="_blank" rel="noopener">去 GitHub 提交勘误</a>
       ${state.modalStack.length > 1 ? `<button class="btn ghost" data-act="modal-back">← 返回上一条</button>` : ''}
     </div>
     <div class="fb-hint">校对反馈最好通过邮件发送：点「复制并打开邮件」即可发给整理者；也可粘贴到公众号「${esc(FEEDBACK.wechat)}」后台对话框，或点「去 GitHub 提交勘误」。反馈只包含当前条目与你填写的内容，不需要登录、不会写入网页。</div>`;

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>在线检索</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>在线检索</strong></a> ·
   <a href="data/"><strong>数据下载</strong></a> ·
   <a href="data/数据字典.md"><strong>数据字典</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>参与校勘</strong></a> ·
@@ -58,7 +58,7 @@
 ## 界面预览
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="中国历代卜人传检索站首页" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ python source/build_web.py
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 站点为纯静态页面，不收集、不保存任何表单数据；复制与反馈均在浏览器本地完成。开源协作者可在 GitHub 使用「勘误与建议」Issue 模板提交，便于公开讨论与版本留痕。
@@ -270,7 +270,7 @@ python source/build_web.py
 其他联系方式：
 
 - **微信公众号**：`术数西川斋`（关注后在后台留言）
-- **GitHub Issues**：[提交 Issue](https://github.com/westernwaterfall/burenzhuan/issues)（适合公开讨论与版本留痕）
+- **GitHub Issues**：[提交 Issue](https://github.com/westernwaterfall/Chinese_burenzhuan/issues)（适合公开讨论与版本留痕）
 - **微信**：`westernwaterfall`（添加时请简单说明来意，如「卜人传数据交流」）
 
 <p align="center">

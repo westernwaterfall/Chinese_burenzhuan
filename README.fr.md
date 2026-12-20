@@ -12,7 +12,7 @@ Cinq mille ans d’astronomes, de devins et de physionomistes chinois — de l�
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@ Cinq mille ans d’astronomes, de devins et de physionomistes chinois — de l�
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>Recherche en ligne</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>Recherche en ligne</strong></a> ·
   <a href="data/"><strong>Télécharger les données</strong></a> ·
   <a href="data/数据字典.md"><strong>Dictionnaire des données</strong></a> (chinois) ·
   <a href="CONTRIBUTING.md"><strong>Contribuer</strong></a> (chinois) ·
@@ -58,7 +58,7 @@ Ce n’est pas un livre numérisé qui s’arrête à la page scannée, mais un 
 ## Aperçu de l’interface
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="Page d’accueil du site de recherche" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ Aucun compte GitHub nécessaire : ouvrez une fiche personne, œuvre ou localité
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 Le site est entièrement statique et ne collecte aucune donnée de formulaire ; la copie se fait dans le navigateur. Les contributeurs open source peuvent utiliser le modèle d’issue GitHub « 勘误与建议 ».
@@ -268,7 +268,7 @@ Pour toute correction, erreur ou ajout, **merci d’écrire de préférence à [
 Autres canaux :
 
 - **Compte officiel WeChat** : `术数西川斋` (laisser un message après abonnement)
-- **GitHub Issues** : [ouvrir une issue](https://github.com/westernwaterfall/burenzhuan/issues) (pour les échanges publics et l’historique des versions)
+- **GitHub Issues** : [ouvrir une issue](https://github.com/westernwaterfall/Chinese_burenzhuan/issues) (pour les échanges publics et l’historique des versions)
 - **WeChat** : `westernwaterfall` (merci d’indiquer brièvement le motif, p. ex. « données Burenzhuan »)
 
 <p align="center">

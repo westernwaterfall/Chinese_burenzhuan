@@ -12,7 +12,7 @@ Lima ribu tahun ahli astronomi, peramal dan pembaca wajah China — dari zaman p
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@ Lima ribu tahun ahli astronomi, peramal dan pembaca wajah China — dari zaman p
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>Carian dalam talian</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>Carian dalam talian</strong></a> ·
   <a href="data/"><strong>Muat turun data</strong></a> ·
   <a href="data/数据字典.md"><strong>Kamus data</strong></a> (Cina) ·
   <a href="CONTRIBUTING.md"><strong>Sumbang</strong></a> (Cina) ·
@@ -58,7 +58,7 @@ Ini bukan e-buku yang berhenti pada imbasan. Ini set data terbuka yang benar-ben
 ## Pratonton antara muka
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="Halaman utama carian" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ Tiada akaun GitHub diperlukan: buka mana-mana tokoh, kitab atau lokaliti → kli
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 Laman ini statik sepenuhnya dan tidak mengumpul atau menyimpan data borang; salinan berlaku dalam pelayar. Penyumbang sumber terbuka boleh menggunakan templat Issue GitHub «勘误与建议».
@@ -268,7 +268,7 @@ Untuk pembetulan, ralat atau tambahan, **sila e-mel kepada [westernwaterfall@gma
 Saluran lain:
 
 - **Akaun rasmi WeChat**: `术数西川斋` (tinggalkan mesej selepas mengikuti)
-- **GitHub Issues**: [buka isu](https://github.com/westernwaterfall/burenzhuan/issues) (sesuai untuk perbincangan awam dan jejak versi)
+- **GitHub Issues**: [buka isu](https://github.com/westernwaterfall/Chinese_burenzhuan/issues) (sesuai untuk perbincangan awam dan jejak versi)
 - **WeChat**: `westernwaterfall` (nyatakan tujuan secara ringkas, cth. «data Burenzhuan»)
 
 <p align="center">

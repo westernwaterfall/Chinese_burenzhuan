@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>온라인 검색</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>온라인 검색</strong></a> ·
   <a href="data/"><strong>데이터 다운로드</strong></a> ·
   <a href="data/数据字典.md"><strong>데이터 사전</strong></a>(중국어) ·
   <a href="CONTRIBUTING.md"><strong>기여하기</strong></a>(중국어) ·
@@ -58,7 +58,7 @@
 ## 화면 미리보기
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="검색 사이트 첫 화면" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ GitHub 계정 불필요: 인물·고적·지역 상세 열기 → ‘糾错 / �
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 사이트는 완전 정적이며 양식 데이터를 수집·저장하지 않는다. 복사는 브라우저에서 처리된다. 오픈소스 협력자는 GitHub ‘勘误与建议’ Issue 템플릿을 이용할 수 있다.
@@ -268,7 +268,7 @@ GitHub 계정 불필요: 인물·고적·지역 상세 열기 → ‘糾错 / �
 다른 연락처:
 
 - **위챗 공식계정**: `术数西川斋` (팔로우 후 메시지로 문의)
-- **GitHub Issues**: [Issue 작성](https://github.com/westernwaterfall/burenzhuan/issues) (공개 논의와 변경 이력에 적합)
+- **GitHub Issues**: [Issue 작성](https://github.com/westernwaterfall/Chinese_burenzhuan/issues) (공개 논의와 변경 이력에 적합)
 - **위챗**: `westernwaterfall` (추가 시 ‘卜人传 데이터’ 등 간단한 용건을 적어 주세요)
 
 <p align="center">

@@ -12,7 +12,7 @@ Five thousand years of Chinese astronomers, diviners, and physiognomists — fro
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://buren.westflow.cn/"><img alt="Live Demo" src="https://img.shields.io/badge/Demo-Live-2F5D50?style=flat-square&logo=githubpages&logoColor=white"></a>
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/Data-CC%20BY%204.0-C4442C?style=flat-square">
   <img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-181715?style=flat-square">
   <img alt="Records: 3,443" src="https://img.shields.io/badge/Records-3%2C443-2F5D50?style=flat-square">
@@ -23,7 +23,7 @@ Five thousand years of Chinese astronomers, diviners, and physiognomists — fro
 </p>
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/"><strong>Live Search</strong></a> ·
+  <a href="https://buren.westflow.cn/"><strong>Live Search</strong></a> ·
   <a href="data/"><strong>Download Data</strong></a> ·
   <a href="data/数据字典.md"><strong>Data Dictionary</strong></a> (Chinese) ·
   <a href="CONTRIBUTING.md"><strong>Contribute</strong></a> (Chinese) ·
@@ -58,7 +58,7 @@ This is not an e-book that ends with a scan. It is a working open dataset: searc
 ## Interface Preview
 
 <p align="center">
-  <a href="https://westernwaterfall.github.io/burenzhuan/">
+  <a href="https://buren.westflow.cn/">
     <img src="docs/screenshot.png" alt="Open database search homepage" width="100%">
   </a>
 </p>
@@ -246,7 +246,7 @@ No GitHub account is required: open any person, work, or locality → click “�
 原文摘录：张世宝，字星元，苏州人，随其父流寓苕上。……
 问题说明：（请补充：哪里错 / 为何存疑 / 依据）
 建议修改：（可选）
-页面：https://westernwaterfall.github.io/burenzhuan/
+页面：https://buren.westflow.cn/
 ```
 
 The site is fully static and collects no form data; copying happens in the browser. Open-source contributors can use the “Correction & Suggestion” GitHub Issue template for public discussion and version history.
@@ -268,7 +268,7 @@ For proofreading notes, errors, or additions, **please email [westernwaterfall@g
 Other channels:
 
 - **WeChat Official Account**: `术数西川斋` (leave a message after following)
-- **GitHub Issues**: [open an issue](https://github.com/westernwaterfall/burenzhuan/issues) (best for public discussion and version history)
+- **GitHub Issues**: [open an issue](https://github.com/westernwaterfall/Chinese_burenzhuan/issues) (best for public discussion and version history)
 - **WeChat**: `westernwaterfall` (please add a brief note, e.g. “Burenzhuan data”)
 
 <p align="center">
